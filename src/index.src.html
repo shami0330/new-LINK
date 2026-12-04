@@ -136,6 +136,9 @@ i[data-ic]{display:inline-flex;font-style:normal}
 .badge{display:inline-flex;align-items:center;justify-content:center;height:19px;min-width:19px;padding:0;border-radius:9.5px;background:#6c6c70;color:#fff;font-size:13px;font-weight:600;line-height:19px;position:relative;top:5px}
 .badge.w{padding:0 5px}
 .badge.bl{background:var(--blue)}
+/* وضعیت زنده‌ی لیست | Live Status In List: نوشته‌ی «در حال تایپ/ضبط/ارسال» به جای پیش‌نمایش پیام */
+#clist .row .mid .m.lkact{color:var(--blue);font-weight:500}
+html.light #clist .row .mid .m.lkact{color:var(--txt)}
 
 /* آواتار | Avatar */
 .av{width:54px;height:54px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:600;color:#fff;flex:none;position:relative}
@@ -565,6 +568,10 @@ html.light #shov .shs::after{background:linear-gradient(to top,rgba(255,255,255,
 #shov .shcap{position:absolute;left:14px;right:14px;bottom:76px;z-index:2;margin:0;background:rgba(60,60,67,.6);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)}
 html.light #shov .shcap{background:rgba(235,235,240,.85)}
 #shov .shsend{position:absolute;left:14px;right:14px;bottom:14px;z-index:2;margin:0;box-shadow:0 6px 20px rgba(0,0,0,.25)}
+/* جا شدن برگه‌ی ارسال | Share Sheet Fit: برگه‌ی «ارسال به» همیشه داخل بخش دیدنی صفحه می‌ماند و دکمه‌ی ارسال پایین بریده نمی‌شود؛ دکمه‌ی غیرفعال هم خوانا است */
+#shov{position:fixed;inset:0;height:100dvh;box-sizing:border-box}
+#shov .shs{left:max(8px,env(safe-area-inset-left,0px));right:max(8px,env(safe-area-inset-right,0px));bottom:calc(env(safe-area-inset-bottom,0px) + 10px);height:min(86dvh,760px,calc(100dvh - env(safe-area-inset-top,0px) - 24px))}
+#shov .shsend.off{opacity:1;background:var(--card2);color:var(--sub)}
 /* منوی پیام | Message Menu */
 #msgs .b{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 #mmenu{position:absolute;inset:0;z-index:94;background:rgba(0,0,0,.5);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);display:none}
@@ -928,7 +935,7 @@ html.light #login .pf{color:#000}
 /* نسخه دقیق گفتگو | Peek Exact Copy */
 #peekIn{display:flex;flex-direction:column;gap:6px;padding:10px 12px;box-sizing:border-box}
 /* تم روشن | Light Theme */
-html.light{--bg:#f2f2f7;--card:#fff;--card2:#e5e5ea;--line:#d1d1d6;--txt:#000;--sub:#6d6d72;--bubIn:#fff;--bubOut:#b9d2ff;--chatbg:#e4e9ef;--dotc:rgba(0,0,0,.07);--dotc2:rgba(0,0,0,.04);--dotc3:rgba(0,0,0,.05);--menu:rgba(255,255,255,.96);--pin:#e9e9ee;--sec:#e9e9ee;--chip:#d1d1d6;--dsep:rgba(255,255,255,.85);--smalltx:rgba(0,0,0,.45);--prev:#929297;--snd:#1c1c1e;color-scheme:light}
+html.light{--bg:#f2f2f7;--card:#fff;--card2:#e5e5ea;--line:#d1d1d6;--txt:#000;--sub:#646469;--bubIn:#fff;--bubOut:#b9d2ff;--chatbg:#e4e9ef;--dotc:rgba(0,0,0,.07);--dotc2:rgba(0,0,0,.04);--dotc3:rgba(0,0,0,.05);--menu:rgba(255,255,255,.96);--pin:#e9e9ee;--sec:#e9e9ee;--chip:#d1d1d6;--dsep:rgba(255,255,255,.85);--smalltx:rgba(0,0,0,.45);--prev:#636367;--snd:#1c1c1e;--red:#bd2e2a;color-scheme:light}
 /* آیکون عکس پروفایل در روز | Profile Photo Icon (Day) */
 
 html.light #login input,html.light .inbar input,html.light .inbar textarea,html.light .inbar #mi{color:#000}
@@ -1084,6 +1091,20 @@ html.violetdark #tabbar{background:rgba(26,16,51,.94)}html.violetdark .sec{backg
 /* رنگ حاشیه و سایه | Border & Shadow Color */
 :root{--capb:rgba(255,255,255,.16);--caps:rgba(0,0,0,.55)}
 html.light{--capb:rgba(0,0,0,.13);--caps:rgba(0,0,0,.10)}
+/* تضاد رنگ | Color Contrast Fix: رنگ نوشته‌های کم‌رنگ، قرمز و حباب‌ها در تم‌های روز و شب کمی پررنگ‌تر شد تا روی پس‌زمینه خوانا باشد */
+html.linkdark{--sub:#eab8be}
+html.ocean{--sub:#164467;--prev:#164467;--red:#82191b}
+html.oceandark{--bubOut:#0272ab}
+html.forest{--sub:#21532b;--prev:#21532b;--red:#8e1d1e}
+html.forestdark{--bubOut:#117f3a}
+html.violet{--sub:#362065;--prev:#362065;--red:#5f0c13}
+html.sunset{--sub:#732a05;--prev:#732a05;--red:#7e171a}
+html.sunsetdark{--bubOut:#bb460a}
+html.blossom{--sub:#4f092c;--prev:#4f092c;--red:#530810}
+html.blossomdark{--bubOut:#ce2570}
+/* نوشته‌ی دکمه‌ها | Button Text On Accent: رنگ نوشته روی دکمه‌های رنگی خودکار سفید یا مشکی می‌شود تا با رنگ تم قابل خواندن باشد */
+.shsend,.schok,#calov .cgo,.shbtn,#login button,#send,.fic,.pbtn,#mpv .mpbd,#mpv .mpe .mpr.s,.gk.on,.seg div.on,#calov .cd.sel,.shg .d.s,.shav,#schl .slx,#sdb,.badge.bl,.round.send{color:var(--onblue,#fff)}
+.shsend b{background:var(--onblue,#fff);color:var(--blue)}
 html.link{--capb:rgba(159,18,57,.24);--caps:rgba(59,10,12,.16)}
 /* حاشیه و سایه‌ی نیم‌پیکسلی | Half-pixel Border & Shadow */
 .pill,.title,#tabbar,.inbar input,.inbar textarea,.inbar #mi,.round,#lgsw{border:.5px solid var(--capb);box-shadow:0 .5px .5px .5px var(--caps)}
@@ -1713,7 +1734,10 @@ const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 
 /* ---- ۳.۳ ابزارها | 3.3 Helpers ---- */
 /* آواتار | Avatar Builder */
-const av=(n,c,on,cls="",ph=(window.PPH&&window.PPH[n])||"")=>`<div class="av ${cls}" style="background:${c}${ph?`;background-image:url('${ph}');background-size:cover;background-position:center`:""}">${ph?"":n.trim()[0].toUpperCase()}${on?'<span class="dot"></span>':''}</div>`;
+/* رنگ حرف آواتار | Avatar Letter Color: روی رنگ‌های روشن، حرف تیره می‌شود تا دیده شود */
+function lkAvTx(c){const s=String(c||"").trim(),m=/^#([0-9a-f]{6})$/i.exec(s);let r,g,b;if(m){r=parseInt(m[1].substr(0,2),16);g=parseInt(m[1].substr(2,2),16);b=parseInt(m[1].substr(4,2),16)}else{const q=/^hsl\(\s*([\d.]+)[ ,]+([\d.]+)%[ ,]+([\d.]+)%/i.exec(s);if(!q)return"";const h=+q[1]/360,sa=+q[2]/100,l=+q[3]/100,a=sa*Math.min(l,1-l),f=n=>{const k=(n+h*12)%12;return l-a*Math.max(-1,Math.min(k-3,9-k,1))};r=f(0)*255;g=f(8)*255;b=f(4)*255}const t=v=>{v/=255;return v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4)},L=.2126*t(r)+.7152*t(g)+.0722*t(b);return 1.05/(L+.05)<3.5?"#1b1b1f":""}
+function lkAvC(c){const x=lkAvTx(c);return x?";color:"+x:""}
+const av=(n,c,on,cls="",ph=(window.PPH&&window.PPH[n])||"")=>`<div class="av ${cls}" style="background:${c}${lkAvC(c)}${ph?`;background-image:url('${ph}');background-size:cover;background-position:center`:""}">${ph?"":n.trim()[0].toUpperCase()}${on?'<span class="dot"></span>':''}</div>`;
 /* رنگ از نام | Color From Name */
 const colOf=n=>`hsl(${[...n].reduce((a,c)=>a+c.charCodeAt(0),0)*37%360} 55% 50%)`;
 /* صفحه | Show Screen */
@@ -2538,6 +2562,11 @@ function effTheme(){if(CFG.theme==="linkdark")CFG.theme="link";return THM[CFG.th
 function applyTheme(){const T=effTheme(),b=T.endsWith("dark")?T.slice(0,-4):T,nt=T.endsWith("dark"),t=THM[b];$("meta[name=theme-color]").content=t?(nt?t[3]:t[2]):T==="light"?"#f2f2f7":"#000000";const c=document.documentElement.classList;Object.keys(THM).forEach(k=>{c.toggle(k,T===k);c.toggle(k+"dark",T===k+"dark")});c.toggle("light",T==="light"||(!!t&&!nt));document.documentElement.style.setProperty("--blue",CFG.accent);try{applyBg();renderBgs()}catch(e){}}
 /* گوش‌دادن به روز/شب | Day-Night Listener */
 /* ناوبری | Sub-page Navigation */
+/* رنگ نوشته روی دکمه | Text Color On Accent: روشن یا تیره بودن رنگ تم را حساب می‌کند و نوشته‌ی دکمه‌ها را سفید یا مشکی می‌گذارد */
+function lkOnBlue(){const h=String(CFG.accent||"").trim(),m=/^#([0-9a-f]{6})$/i.exec(h.length===4?"#"+h[1]+h[1]+h[2]+h[2]+h[3]+h[3]:h);let w="#fff";if(m){const f=i=>{const v=parseInt(m[1].substr(i,2),16)/255;return v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4)},L=.2126*f(0)+.7152*f(2)+.0722*f(4);if(1.05/(L+.05)<3.2)w="#111"}document.documentElement.style.setProperty("--onblue",w)}
+/* قلاب تم | Theme Hook: هر بار تم عوض شد رنگ نوشته‌ی دکمه‌ها دوباره حساب می‌شود */
+{const _atb=applyTheme;applyTheme=function(){const r=_atb.apply(this,arguments);try{lkOnBlue()}catch(e){}return r}}
+try{lkOnBlue()}catch(e){}
 function openSub(id){S.subs.push(id);$$(".sub").forEach(x=>x.classList.toggle("on",x.id===id));$("#tabbar").style.display="none"}
 function closeSub(){S.subs.pop();const id=S.subs[S.subs.length-1];$$(".sub").forEach(x=>x.classList.toggle("on",x.id===id));if(!id)$("#tabbar").style.display="flex"}
 /* کاربر | User Data */
@@ -2880,8 +2909,13 @@ async function lkHydrate(d){for(const e of d.querySelectorAll("[data-lkm]")){con
 const LKF={};
 function lkFileDl(dl){const id=dl.dataset.dl,n=dl.dataset.n;if(LKF[id]){clearInterval(LKF[id]);delete LKF[id];dl.innerHTML=lkDlI;return}
 const b=dl.closest(".b"),o=b&&lkDec(b.dataset.t),x=o&&o.it&&o.it.find(i=>i.id===id),T=Math.max(LK_RING_MIN,Math.min(30000,((x&&x.s)||1e6)/1.2e6*1000)),s0=Date.now();dl.innerHTML=lkRingH.replace('data-ph="c"','data-ph="u"');const rg=dl.querySelector(".lkrg");
+/* دانلود واقعی فایل | Real File Download: اگر فایل روی گوشی نیست از سرور می‌آید و حلقه درصد واقعی را نشان می‌دهد */
+if(x&&x.rf&&!LKB[id]){let q0=0;const iv=LKF[id]=setInterval(()=>{if(!dl.isConnected){clearInterval(iv);if(LKF[id]===iv)delete LKF[id];return}rg.style.setProperty("--p",Math.round(Math.max(0,Math.min(1,q0))*100))},100);lkFileGet(id,x.rf,q=>{q0=q},n).then(b=>{const live=LKF[id]===iv;clearInterval(iv);if(live)delete LKF[id];if(!live)return;dl.innerHTML=lkDlI;if(!b){toast("Download failed");return}lkSave(id,n)}).catch(()=>{clearInterval(iv);if(LKF[id]===iv)delete LKF[id];dl.innerHTML=lkDlI;toast("Download failed")});return}
 LKF[id]=setInterval(()=>{if(!dl.isConnected){clearInterval(LKF[id]);delete LKF[id];return}const p=Math.min(1,(Date.now()-s0)/T);rg.style.setProperty("--p",Math.round(Math.max(0,p)*100));if(p>=1){clearInterval(LKF[id]);delete LKF[id];dl.innerHTML=lkDlI;(CFG.dl=CFG.dl||{})[id]=1;saveCfg();lkSave(id,n)}},50)}
-async function lkSave(id,name){let b=LKB[id];if(!b){try{const r=await lkGet(id);b=r&&r.blob}catch(e){}}if(!b){toast("File removed from cache");return}const u=URL.createObjectURL(b),a=document.createElement("a");a.href=u;a.download=name||"file";document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),30000)}
+/* دریافت فایل از سرور | Fetch File From Server: اگر فایل روی این گوشی نیست از سرور می‌گیرد و برای دفعه‌ی بعد نگه می‌دارد */
+function lkItOf(id){try{for(const b of document.querySelectorAll("#msgs .b[data-t]")){const o=lkDec(b.dataset.t),x=o&&o.it&&o.it.find(i=>i.id===id);if(x)return x}}catch(e){}return null}
+async function lkFileGet(id,rf,onP,name){if(LKB[id])return LKB[id];let b=null;try{const r=await lkGet(id);b=r&&r.blob}catch(e){}if(!b){const x=lkItOf(id);rf=rf||(x&&x.rf)||"";name=name||(x&&x.n)||"";if(rf){const f=await LKA.getFile(rf,onP);if(f&&f.size){const t=f.type||"",bad=!t||t==="application/octet-stream"||(t==="image/jpeg"&&!/\.jpe?g$/i.test(name));b=bad?new Blob([f],{type:""}):f;try{await Promise.race([lkPut(id,{blob:b}),new Promise(ok=>setTimeout(ok,3000))])}catch(e){}}}}if(b){LKB[id]=b;if(!(CFG.dl&&CFG.dl[id])&&!(CFG.gone&&CFG.gone[id])){(CFG.dl=CFG.dl||{})[id]=1;saveCfg()}}return b}
+async function lkSave(id,name){let b=LKB[id];if(!b){try{const r=await lkGet(id);b=r&&r.blob}catch(e){}}if(!b){try{b=await lkFileGet(id,"",null,name)}catch(e){}}if(!b){toast("File removed from cache");return}const u=URL.createObjectURL(b),a=document.createElement("a");a.href=u;a.download=name||"file";document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),30000)}
 /* ذخیره ویدیو مسیج | Save Video Message */
 async function lkVmSave(b){const e=b.querySelector(".lkvm[data-vid]");if(!e)return;const id=e.dataset.vid;let bl=LKB[id];if(!bl){try{const r=await lkGet(id);bl=r&&r.blob}catch(_){}}const t=(bl&&bl.type)||"";lkSave(id,"video-message."+(/webm/.test(t)?"webm":/quicktime/.test(t)?"mov":"mp4"))}
 /* ابزار ارسال | Send Tools */
@@ -2938,16 +2972,15 @@ function lkPend(c,k,files,cap){
  it.forEach((x,i)=>{LKB[x.id]=files[i];if(x.t==="photo")LKU[x.id]=URL.createObjectURL(files[i]);const q=LKCX[x.id]={c:0};q.p=new Promise((_,rej)=>{q.rej=rej});q.p.catch(()=>{})});
  /* ثبت ارسال در حال انجام | Register Pending Send */const pt=lkEnc({k,it,pend:1,cap:cap||undefined}),ptm=lkNow();let d=addMsg("me",pt,ptm,0);const P={c:c.id,t:pt,tm:ptm,it,done:0,get:()=>d,set:v=>{d=v}};(window.LKP=window.LKP||[]).push(P);d.classList.add("pend");d.querySelectorAll(".lkpg .lksp,.lkdl .lksp").forEach(e=>{e.outerHTML=lkRingH});
  return async()=>{
-  const res=[];
-  try{for(let i=0;i<files.length;i++){const x=it[i],cell=()=>d.querySelector('[data-lkm="'+x.id+'"] .lkpg'),isF=x.t==="file";try{if(LKCX[x.id].c)throw new Error("cancelled");
+  const res=[],_stop=lkActStart(c,it.every(x=>x.t==="file")?6:it.some(x=>x.t==="video")?5:4);try{for(let i=0;i<files.length;i++){const x=it[i],cell=()=>d.querySelector('[data-lkm="'+x.id+'"] .lkpg'),isF=x.t==="file";try{if(LKCX[x.id].c)throw new Error("cancelled");
    /* حلقه و درصد واقعی | Real Ratio Ring */
    const t0=Date.now(),tu0=lkEstSize(files[i],x)/LK_UPS;let tc=lkCGuess(files[i],x),last=0;const ring=v=>{last=Math.max(last,Math.min(1,v));lkRing(d,x.id,"u",last)};if(!isF)ring(0);
    res.push(await Promise.race([lkSafe(files[i],x,p=>{if(!isF){if(p>.05)tc=(Date.now()-t0)/1000/p;ring(p*lkFr(tc,tu0))}}),LKCX[x.id].p]));const tcA=(Date.now()-t0)/1000,base=Math.max(last,lkFr(tcA,res[i].blob.size/LK_UPS));ring(base);
    /* ادامه‌ی حلقه | Ring Continues */
-   /* مرحله آپلود | Upload Step */ring(base);/* ساخت تامبنیل هنگام ارسال | Build Thumbnail On Send */ /* بدون تامبنیل برای اسپویلر | No Thumbnail For Spoiler */if(x.t==="photo"&&LK_MODE==="real"&&!x.sp&&!x.ttl){try{const lm=Math.floor((3300-380*files.length-String(cap||"").length)/files.length);let tn=await lkTinyB64(res[i].blob,lm);if(!tn)tn=await lkGridB64(res[i].blob,lm);if(tn)x.bl=tn}catch(e){}}if(x.t==="photo"&&LK_MODE==="real"&&(c.uid||c.gid)&&LKA.ok&&c.id!==2){/* گروه و کانال | Group And Channel */try{x.rf=await Promise.race([LKA.upFile(res[i].blob,x.n,p=>ring(base+(1-base)*p)),LKCX[x.id].p])}catch(er){if(LKCX[x.id].c)throw er;throw new Error("upload failed: "+((er&&er.code)||"")+" "+String((er&&er.message)||er).slice(0,90))}}if(LK_UPLOAD_URL){await Promise.race([lkUpload(res[i].blob,x.n,p=>ring(base+(1-base)*p)),LKCX[x.id].p])}else{LKB[x.id]=res[i].blob;await Promise.race([new Promise(ok=>{/* قانون ۱۵ ثانیه برای ارسال بدون آپلود واقعی | 15 s Rule For Simulated Send */const T=x.rf?350:Math.max(lkRingMin(x.t),Math.min(30000,(x.s||1e6)/1.2e6*1000)),s0=Date.now(),iv=setInterval(()=>{const p=Math.min(1,(Date.now()-s0)/T);ring(base+(1-base)*p);if(p>=1||LKCX[x.id].c){clearInterval(iv);ok()}},50)}),LKCX[x.id].p]);if(LKCX[x.id].c)throw new Error("cancelled");try{await Promise.race([lkPut(x.id,{blob:res[i].blob,thumb:res[i].thumb}),new Promise(ok=>setTimeout(ok,8000))])}catch(e){}}ring(1);
+   /* مرحله آپلود | Upload Step */ring(base);/* ساخت تامبنیل هنگام ارسال | Build Thumbnail On Send */ /* بدون تامبنیل برای اسپویلر | No Thumbnail For Spoiler */if(x.t==="photo"&&LK_MODE==="real"&&!x.sp&&!x.ttl){try{const lm=Math.floor((3300-380*files.length-String(cap||"").length)/files.length);let tn=await lkTinyB64(res[i].blob,lm);if(!tn)tn=await lkGridB64(res[i].blob,lm);if(tn)x.bl=tn}catch(e){}}if((x.t==="photo"||x.t==="file")/* فایل و آهنگ هم آپلود می‌شوند | Files Upload Too: تا مخاطب بتواند آن را بگیرد */&&LK_MODE==="real"&&(c.uid||c.gid)&&LKA.ok&&c.id!==2){/* گروه و کانال | Group And Channel */try{x.rf=await Promise.race([LKA.upFile(res[i].blob,x.n,p=>ring(base+(1-base)*p)),LKCX[x.id].p])}catch(er){if(LKCX[x.id].c)throw er;throw new Error("upload failed: "+((er&&er.code)||"")+" "+String((er&&er.message)||er).slice(0,90))}}if(LK_UPLOAD_URL){await Promise.race([lkUpload(res[i].blob,x.n,p=>ring(base+(1-base)*p)),LKCX[x.id].p])}else{LKB[x.id]=res[i].blob;await Promise.race([new Promise(ok=>{/* قانون ۱۵ ثانیه برای ارسال بدون آپلود واقعی | 15 s Rule For Simulated Send */const T=x.rf?350:Math.max(lkRingMin(x.t),Math.min(30000,(x.s||1e6)/1.2e6*1000)),s0=Date.now(),iv=setInterval(()=>{const p=Math.min(1,(Date.now()-s0)/T);ring(base+(1-base)*p);if(p>=1||LKCX[x.id].c){clearInterval(iv);ok()}},50)}),LKCX[x.id].p]);if(LKCX[x.id].c)throw new Error("cancelled");try{await Promise.race([lkPut(x.id,{blob:res[i].blob,thumb:res[i].thumb}),new Promise(ok=>setTimeout(ok,8000))])}catch(e){}}ring(1);
    const g=cell();if(g)g.parentNode.classList.add("lkd")}catch(e){if(LKCX[x.id].c){res[i]=null;x.cx=1;delete LKB[x.id];lkDrop([x.id])}else throw e}}}
-  catch(e){/* پایان با خطا | Done On Error */P.done=1;d.remove();const em=String(e&&e.message||e);toast(/^upload/.test(em)?"Upload failed":/compress|timeout/.test(em)?"Compression failed":"Send failed");/* علت خطا | Error Detail */if(/compress|^upload/.test(em)){const tt=$("#toast");tt.textContent+=" ["+em.replace(/^(compress|upload) failed: /,"").slice(0,160)+"]";clearTimeout(toast.h);toast.h=setTimeout(()=>tt.classList.remove("on"),9000)}return}
-  const kept=it.filter(x=>!x.cx);if(!kept.length){/* پایان با لغو همه | Done On Cancel All */P.done=1;d.remove();return}
+  catch(e){/* پایان با خطا | Done On Error */_stop();P.done=1;d.remove();const em=String(e&&e.message||e);toast(/^upload/.test(em)?"Upload failed":/compress|timeout/.test(em)?"Compression failed":"Send failed");/* علت خطا | Error Detail */if(/compress|^upload/.test(em)){const tt=$("#toast");tt.textContent+=" ["+em.replace(/^(compress|upload) failed: /,"").slice(0,160)+"]";clearTimeout(toast.h);toast.h=setTimeout(()=>tt.classList.remove("on"),9000)}return}
+  _stop();const kept=it.filter(x=>!x.cx);if(!kept.length){/* پایان با لغو همه | Done On Cancel All */P.done=1;d.remove();return}
   for(let i=0;i<it.length;i++){const x=it[i],r=res[i];if(!r||x.cx)continue;LKB[x.id]=r.blob;if(LK_UPLOAD_URL){try{await Promise.race([lkPut(x.id,{blob:r.blob,thumb:r.thumb}),new Promise(ok=>setTimeout(ok,8000))])}catch(e){}}
    if(r.thumb){const _tb=(x.t==="photo"&&r.blob)?r.blob:r.thumb;if(LKU[x.id])URL.revokeObjectURL(LKU[x.id]);LKU[x.id]=URL.createObjectURL(_tb)}
    (CFG.media[c.id]=CFG.media[c.id]||[]).push({id:x.id,type:mediaType(files[i]),name:x.n,size:x.s})}
@@ -3990,10 +4023,17 @@ function lkPres(){const c=CHATS.find(x=>x.id===S.openId);if(LK_MODE!=="real"||!c
 {const _sp9=lkSavePriv;lkSavePriv=function(k,v){const r=_sp9.apply(this,arguments);if(k==="seen"){lkBeat.z=0;try{lkBeat(v)}catch(e){}}return r};const _oc9=openChat;openChat=function(){const r=_oc9.apply(this,arguments);try{lkSeenCache();lkPres();const c=CHATS.find(x=>x.id===S.openId),e=$("#cstat");if(c&&c.typ&&e){c.stx=e.textContent;e.textContent=c.tx||"typing..."}}catch(e){}return r};setInterval(()=>{try{if(!document.hidden){lkBeat();lkPres()}}catch(e){}},6e4);setTimeout(()=>{try{lkBeat()}catch(e){}},4e3);document.addEventListener("visibilitychange",()=>{try{lkBeat(0,document.hidden);if(!document.hidden)lkPres()}catch(e){}})}
 /* دریافت تایپ | Typing Receive */
 const _lkIn9=lkIn;lkIn=function(m){try{/* گروه جدا | Group Skips This */if(m&&!String(m.chatId||"").startsWith("g_")){if(m.kind==="typ"){lkTypIn(m);return}if(m.kind==="text"&&S.user&&m.from!==S.user.id){const c=CHATS.find(x=>x.uid===m.from);if(c&&c.typ)lkTypEnd(c)}}}catch(e){}return _lkIn9.apply(this,arguments)};
-function lkTypIn(m){if(LK_MODE!=="real"||!S.user||m.from===S.user.id)return;const a=String(m.text||"").split("|");if(a[0]!==S.user.id)return;const c=CHATS.find(x=>x.uid===m.from&&x.ty==="pv");if(!c)return;if(!+a[1]){lkTypEnd(c);return}const e=$("#cstat"),op=S.openId===c.id&&$("#chat").classList.contains("on");if(!c.typ&&op&&e)c.stx=e.textContent;/* نوع وضعیت | Activity Kind */const tx=a[2]==="2"?"recording voice...":a[2]==="3"?"recording video...":"typing...";c.tx=tx;c.typ=1;clearTimeout(c.tt);c.tt=setTimeout(()=>lkTypEnd(c),6e3);if(op&&e)e.textContent=tx}
+function lkTypIn(m){if(LK_MODE!=="real"||!S.user||m.from===S.user.id)return;const a=String(m.text||"").split("|");if(a[0]!==S.user.id)return;const c=CHATS.find(x=>x.uid===m.from&&x.ty==="pv");if(!c)return;if(!+a[1]){lkTypEnd(c);return}const e=$("#cstat"),op=S.openId===c.id&&$("#chat").classList.contains("on");if(!c.typ&&op&&e)c.stx=e.textContent;/* نوع وضعیت | Activity Kind */const tx=({"2":"recording voice...","3":"recording video...","4":"sending photo...","5":"sending video...","6":"sending file...","7":"sending voice...","8":"sending video message..."})[a[2]]||"typing...";c.tx=tx;c.typ=1;clearTimeout(c.tt);c.tt=setTimeout(()=>lkTypEnd(c),6e3);if(op&&e)e.textContent=tx;lkListAct()}
 /* پایان تایپ | Typing End */
-function lkTypEnd(c){clearTimeout(c.tt);if(!c.typ)return;c.typ=0;const e=$("#cstat");if(S.openId===c.id&&e){if(/^(typing|recording (voice|video))\.\.\.$/.test(e.textContent))e.textContent=c.stx||"last seen recently";c.stx=0;c.tx=0;lkPres()}}
+function lkTypEnd(c){clearTimeout(c.tt);if(!c.typ)return;c.typ=0;try{lkListAct()}catch(_){}const e=$("#cstat");if(S.openId===c.id&&e){if(/^(typing|recording (voice|video)|sending (photo|video|file|voice|video message))\.\.\.$/.test(e.textContent))e.textContent=c.stx||"last seen recently";c.stx=0;c.tx=0;lkPres()}}
 /* فرستادن تایپ | Typing Send */
+/* وضعیت زنده در لیست چت | Live Activity In Chat List: وقتی مخاطب در حال تایپ، ضبط یا ارسال است، به جای آخرین پیام همان حالت در لیست چت‌ها دیده می‌شود */
+Object.assign(FA,{"typing...":"در حال تایپ...","recording voice...":"در حال ضبط ویس...","recording video...":"در حال ضبط ویدیو...","sending photo...":"در حال ارسال عکس...","sending video...":"در حال ارسال ویدیو...","sending file...":"در حال ارسال فایل...","sending voice...":"در حال ارسال ویس...","sending video message...":"در حال ارسال ویدیو مسیج..."});
+function lkListAct(){try{document.querySelectorAll("#clist .row").forEach(r=>{const m=r.querySelector(".mid .m");if(!m)return;const c=CHATS.find(x=>x.id===+r.dataset.id);if(c&&c.ty==="pv"&&c.typ&&c.tx){if(m.dataset.o===undefined)m.dataset.o=m.innerHTML;m.classList.add("lkact");m.textContent=tr(c.tx)}else if(m.dataset.o!==undefined){m.innerHTML=m.dataset.o;delete m.dataset.o;m.classList.remove("lkact")}})}catch(e){}}
+/* قلاب لیست | List Hook: بعد از هر بازسازی لیست، وضعیت زنده دوباره گذاشته می‌شود */
+{const _rcAct=renderChats;renderChats=function(){const r=_rcAct.apply(this,arguments);lkListAct();return r}}
+/* اعلام ارسال | Sending Activity: به مخاطب خبر می‌دهد که الان در حال فرستادن عکس، ویدیو، فایل یا ویس است؛ تابع برگشتی آن را تمام می‌کند */
+function lkActStart(c,k){try{if(LK_MODE!=="real"||!S.user||!S.user.id||!c||c.ty!=="pv"||!c.uid||c.id===2)return()=>{};const put=v=>{try{LKA.typPut(S.user.id,c.uid,v?1:0,v||0).catch(()=>{})}catch(e){}};put(k);const iv=setInterval(()=>{if(!document.hidden)put(k)},3000);let on=1;return()=>{if(!on)return;on=0;clearInterval(iv);put(0)}}catch(e){return()=>{}}}
 function lkTypSend(){if(LK_MODE!=="real"||!S.user||!S.user.id)return;const c=CHATS.find(x=>x.id===S.openId);if(!c||c.ty!=="pv"||!c.uid)return;const v=$("#mi").value.trim();clearTimeout(lkTypSend.t);if(!v){if(c.tsn){c.tsn=0;LKA.typPut(S.user.id,c.uid,0).catch(()=>{})}return}const n=Date.now();if(n-(c.tsn||0)>3e3){c.tsn=n;LKA.typPut(S.user.id,c.uid,1).catch(()=>{})}lkTypSend.t=setTimeout(()=>{c.tsn=0;LKA.typPut(S.user.id,c.uid,0).catch(()=>{})},5e3)}
 {const mi=$("#mi");if(mi)mi.addEventListener("input",()=>{try{lkTypSend()}catch(e){}})}
 /* فرستادن تایپ گروه | Group Typing Send */
@@ -4347,7 +4387,7 @@ document.addEventListener("visibilitychange",()=>{try{if(document.hidden)return;
  $("#cePhoto").onclick=$("#ce_av").onclick=()=>{if(cur&&cur.ty==="pv")return;pickPhoto(d=>{ph=d;paintAv($("#ce_av"),{name:$("#ce_n").value||cur.n,photo:d})})};
  $("#ceOk").onclick=()=>{const nm=($("#ce_n").value.trim()+(cur.ty==="pv"?" "+$("#ce_n2").value.trim():"")).trim();if(!nm){toast("Name can't be empty");return}
   const e={n:nm,d:$("#ce_d").value.trim(),p:ph,s:cur.ty==="ch"?$("#ce_sgs").classList.contains("on"):!!cur.sign};apply(cur,e);CFG.cedit=CFG.cedit||{};CFG.cedit[cur.id]=e;saveCfg();if(cur.gid)LKGRP.info(cur,e);
-  const c=cur;document.querySelectorAll("#msgs .chn").forEach(h=>h.textContent=c.n);document.querySelectorAll("#msgs .au").forEach(a=>a.style.display=c.sign?"":"none");$("#cname").innerHTML=esc(c.n)+vb(c,16);const av=$("#cav");if(c.photo){av.style.backgroundImage="url("+c.photo+")";av.style.backgroundSize="cover";av.style.backgroundPosition="center";av.textContent=""}else{av.style.backgroundImage="none";av.style.background=c.col;av.textContent=c.n[0].toUpperCase()}
+  const c=cur;document.querySelectorAll("#msgs .chn").forEach(h=>h.textContent=c.n);document.querySelectorAll("#msgs .au").forEach(a=>a.style.display=c.sign?"":"none");$("#cname").innerHTML=esc(c.n)+vb(c,16);const av=$("#cav");if(c.photo){av.style.backgroundImage="url("+c.photo+")";av.style.backgroundSize="cover";av.style.backgroundPosition="center";av.textContent=""}else{av.style.backgroundImage="none";av.style.background=c.col;av.style.color=lkAvTx(c.col);av.textContent=c.n[0].toUpperCase()}
   renderChats();if(typeof renderContacts==="function")renderContacts();openCP();o.classList.remove("on")};
  const ocp=openCP;openCP=function(){ocp();const c=CHATS.find(x=>x.id===S.openId);if(!c)return;if(c.photo)paintAv($("#cp_av"),{name:c.n,photo:c.photo});
   const card=$("#cp .card");let r=$("#cp_dsc");if(c.desc){if(!r){r=document.createElement("div");r.className="cpr";r.id="cp_dsc";card.prepend(r)}r.innerHTML=`<div><small>description</small><div dir="auto"></div></div>`;r.querySelector("div>div").textContent=c.desc}else if(r)r.remove();
@@ -5395,8 +5435,9 @@ async function muPlay(id,name,f){
  if(mu&&mu.id===id){if(mu.a.paused)mu.a.play().catch(()=>{});else mu.a.pause();muUi();return}
  if(muBusy===id)return;muBusy=id;const keepL=mu&&mu.L,keepC=mu&&mu.c;
  try{muStop();try{stopCur()}catch(e){}
-  let b=LKB[id];if(!b){try{const r=await lkGet(id);b=r&&r.blob}catch(e){}}
-  if(!b){toast("File removed from cache");return}
+   let b=LKB[id];if(!b){try{const r=await lkGet(id);b=r&&r.blob}catch(e){}}
+   /* آهنگ از سرور | Music From Server: اگر آهنگ روی گوشی نیست، از سرور گرفته می‌شود */if(!b){try{b=await lkFileGet(id,"",null,name)}catch(e){}}
+   if(!b){toast("File removed from cache");return}
   if(!b.type)b=new Blob([b],{type:muMime(name||"")});
   const a=new Audio(URL.createObjectURL(b));mu={a,id,name,L:(()=>{const L0=muList();return L0.some(x=>x.id===id)?L0:(keepL||L0)})(),c:(()=>muList().some(x=>x.id===id)?S.openId:(keepC!=null?keepC:S.openId))()};
   a.playbackRate=vSpd;a.ontimeupdate=muUi;a.onplay=a.onpause=muUi;a.onended=muEnded;
@@ -5543,7 +5584,7 @@ async function sendVoice(res,wf){
  if(!res||!res.blob||res.duration<.5){toast("Hold to record voice message");return}
  const c=CHATS.find(x=>x.id===S.openId);if(!c)return;
  const id=lkId();LKB[id]=res.blob;try{await Promise.race([lkPut(id,{blob:res.blob}),new Promise(ok=>setTimeout(ok,5000))])}catch(e){}
- const it={id,t:"voice",n:res.name,s:res.size,d:Math.round(res.duration*10)/10,wf:bars(wf,32)};/* آپلود ویس | Voice Upload */const rp1=S.reply||null;if(rp1&&typeof clearReply==="function")clearReply();let rf="",tmpD=null,tmpTm=null,cancelled=0;if(LK_MODE==="real"&&(c.uid||c.gid)&&LKA.ok&&c.id!==2){/* گروه و کانال | Group And Channel */ /* حباب موقت آپلود | Temp Upload Bubble */try{tmpTm=lkNow();tmpD=addMsg("me",lkEnc({k:"voice",it:[it]}),tmpTm,0,rp1);/* ثبت آپلود ویس | Register Voice Upload */var vP=window.vpReg(c,"voice",it,tmpTm,()=>tmpD,v=>{tmpD=v},()=>{cancelled=1},nd=>{vupStart(nd,vP.cancel);vupSet(nd,vP.p)});vupStart(tmpD,vP.cancel)}catch(e){tmpD=null}try{rf=await LKA.upFile(res.blob,res.name||"voice.ogg",p=>{if(vP)vP.p=p;vupSet(tmpD,p)})}catch(er){if(vP)vP.done=1;if(tmpD)tmpD.remove();toast("Upload failed ["+String((er&&er.message)||er).slice(0,120)+"]");return}if(cancelled){if(rf)LKA.delFile(rf).catch(()=>{});return}if(rf){it.rf=rf;/* ویس دانلودنشده برای مخاطب | Voice Not Downloaded For Receiver */it.r=1;(CFG.dl=CFG.dl||{})[id]=1}}
+ const it={id,t:"voice",n:res.name,s:res.size,d:Math.round(res.duration*10)/10,wf:bars(wf,32)};/* آپلود ویس | Voice Upload */const rp1=S.reply||null;if(rp1&&typeof clearReply==="function")clearReply();let rf="",tmpD=null,tmpTm=null,cancelled=0;if(LK_MODE==="real"&&(c.uid||c.gid)&&LKA.ok&&c.id!==2){/* گروه و کانال | Group And Channel */ /* حباب موقت آپلود | Temp Upload Bubble */try{tmpTm=lkNow();tmpD=addMsg("me",lkEnc({k:"voice",it:[it]}),tmpTm,0,rp1);/* ثبت آپلود ویس | Register Voice Upload */var vP=window.vpReg(c,"voice",it,tmpTm,()=>tmpD,v=>{tmpD=v},()=>{cancelled=1},nd=>{vupStart(nd,vP.cancel);vupSet(nd,vP.p)});vupStart(tmpD,vP.cancel)}catch(e){tmpD=null}try{rf=await LKA.upFile(res.blob,res.name||"voice.ogg",p=>{if(vP)vP.p=p;vupSet(tmpD,p)}).finally(lkActStart(c,7))}catch(er){if(vP)vP.done=1;if(tmpD)tmpD.remove();toast("Upload failed ["+String((er&&er.message)||er).slice(0,120)+"]");return}if(cancelled){if(rf)LKA.delFile(rf).catch(()=>{});return}if(rf){it.rf=rf;/* ویس دانلودنشده برای مخاطب | Voice Not Downloaded For Receiver */it.r=1;(CFG.dl=CFG.dl||{})[id]=1}}
  CFG.media=CFG.media||{};(CFG.media[c.id]=CFG.media[c.id]||[]).push({id,type:"voice",name:res.name,size:res.size});
  const text=lkEnc({k:"voice",it:[it]}),now=tmpTm||lkNow();
  (c.id===2?CFG.saved:(CFG.sent[c.id]=CFG.sent[c.id]||[])).push(["me",text,now,0]);
@@ -5616,14 +5657,16 @@ snd.addEventListener("pointerdown",async e=>{
  if(e.pointerType==="mouse"&&e.button!==0)return;
  const o=R={sx:e.clientX,sy:e.clientY,pid:e.pointerId,t0:Date.now(),wf:[],up:0};
  snd.style.touchAction="none";try{snd.setPointerCapture(e.pointerId)}catch(_){}
- let rec;try{rec=await mediaRecord("voice")}catch(err){if(R===o)R=null;toast("Microphone access denied");return}
- o.rec=rec;
- if(o.up){/* قبل از آماده شدن رها شد | released before ready */if(Date.now()-o.t0<300||!o.shown){o.done=1;try{await rec.cancel()}catch(_){}if(R===o)R=null;return}}
- const go=()=>{if(o.done||o.shown)return;showRec(o);vStopAll();
+ /* نمایش زودهنگام ضبط | Early Record Bar: ۱۰۰ میلی‌ثانیه بعد از نگه‌داشتن، نوار ضبط دیده می‌شود تا دکمه خراب به نظر نرسد؛ ضبط واقعی به‌محض آماده شدن میکروفن شروع می‌شود */
+o.pre=setTimeout(()=>{if(R!==o||o.up||o.done||o.shown)return;showRec(o);vStopAll();o.prs=1},100);
+let rec;try{rec=await mediaRecord("voice")}catch(err){if(o.prs)cleanup(o);if(R===o)R=null;toast("Microphone access denied");return}
+ o.rec=rec;if(o.done){try{await rec.cancel()}catch(_){}if(R===o)R=null;return}
+if(o.up){/* قبل از آماده شدن رها شد | released before ready */if(o.done||Date.now()-o.t0<300||!o.shown){o.done=1;try{await rec.cancel()}catch(_){}if(R===o)R=null;return}}
+ const go=()=>{if(o.done||(o.shown&&!o.prs))return;if(!o.shown)showRec(o);vStopAll();
   try{o.an=MPERM.ctx.createAnalyser();o.an.fftSize=512;MPERM.src.connect(o.an)}catch(_){}
   const buf=o.an?new Uint8Array(o.an.fftSize):null,vt=ov.querySelector(".vt"),sl=ov.querySelector(".vsl");o.sl=sl;
   o.iv=setInterval(()=>{if(buf){o.an.getByteTimeDomainData(buf);let s=0;for(const v of buf){const x=(v-128)/128;s+=x*x}vLv(o,Math.sqrt(s/buf.length))}else o.wf.push(Math.random()*.3);const t=vt&&ov.querySelector(".vt");if(t)t.textContent=fT(rec.seconds)},50)};
- const w=Math.max(0,220-(Date.now()-o.t0));setTimeout(()=>{if(!o.up&&!o.done)go();else if(o.up&&!o.done&&Date.now()-o.t0>=220){}},w);
+ const w=Math.max(0,100-(Date.now()-o.t0));setTimeout(()=>{if((!o.up||o.locked)&&!o.done)go();else if(o.up&&!o.done&&Date.now()-o.t0>=100){}},w);
 });
 snd.addEventListener("pointermove",e=>{const o=R;if(!o||o.up||o.locked||!o.shown||e.pointerId!==o.pid)return;const dx=e.clientX-o.sx,dy=e.clientY-o.sy,sg=o.right?1:-1,sd=Math.max(0,-dx*sg);
  if(o.sl){o.sl.style.transform="translateX("+(dx*sg<0?dx:0)+"px)";o.sl.style.opacity=Math.max(0,1-sd/110)}
@@ -5631,7 +5674,7 @@ snd.addEventListener("pointermove",e=>{const o=R;if(!o||o.up||o.locked||!o.shown
  lk.style.transform="translateY("+Math.min(0,dy)+"px)";
  /* آستانه قفل | Lock Threshold */if(sd>90)discard(o);else if(dy<-110){o.up=Date.now();lockRec(o)}});
 const up=e=>{const o=R;if(!o||e.pointerId!==o.pid)return;if(o.locked){o.pid=-1;S.sendHold=true;setTimeout(()=>S.sendHold=false,400);return}
- o.up=Date.now();if(!o.rec)return;if(!o.shown){o.done=1;o.rec.cancel().catch(()=>{});cleanup(o);return}
+ o.up=Date.now();if(!o.rec){if(o.prs&&!o.done){o.done=1;cleanup(o)}return}if(!o.shown){o.done=1;o.rec.cancel().catch(()=>{});cleanup(o);return}
  S.sendHold=true;setTimeout(()=>S.sendHold=false,400);if(e.type==="pointercancel")discard(o);else finish(o)};
 snd.addEventListener("pointerup",up);snd.addEventListener("pointercancel",up);
 setTimeout(()=>{try{mediaWarm("voice")}catch(e){}},3000);
@@ -5660,6 +5703,9 @@ const I={flip:SV('<path d="M4 8h3l1.5-2h7L17 8h3v11H4z"/><path d="M9.5 13.2a2.7 
 #vmrec .vmpv{position:absolute;inset:0;border-radius:50%;overflow:hidden;background:#000}
 #vmrec .vmpv video{width:100%;height:100%;object-fit:cover;display:block}
 #vmrec .vmpv video.mir{transform:scaleX(-1)}
+/* دایره‌ی تار | Blur Circle While Camera Loads: تا وقتی دوربین آماده نشده، به جای تصویر یک دایره‌ی تار و نرم نمایش داده می‌شود */
+#vmrec.vmpre .vmpv{background:rgba(255,255,255,.18);-webkit-backdrop-filter:blur(28px);backdrop-filter:blur(28px);animation:vmpre 1s ease-in-out infinite alternate}
+@keyframes vmpre{from{opacity:.5}to{opacity:1}}
 #vmrec .vmrg{position:absolute;inset:-7px;width:calc(100% + 14px);height:calc(100% + 14px);transform:rotate(-90deg);pointer-events:none}
 #vmrec .vmrg circle{fill:none;stroke-width:1;stroke-linecap:round}
 #vmrec .vmrg .tk{stroke:rgba(255,255,255,.18)}
@@ -5837,18 +5883,20 @@ function recPlace(o){const cr=chat.getBoundingClientRect(),sr=snd.getBoundingCli
  const ty=(cy-22-12-38)+"px";UI.fl.style.top=ty;UI.fh.style.top=ty;
  if(right){UI.fl.style.left="12px";UI.fh.style.left="58px";UI.fl.style.right=UI.fh.style.right=""}else{UI.fl.style.right="12px";UI.fh.style.right="58px";UI.fl.style.left=UI.fh.style.left=""}}
 /* نمایش ضبط | Show Recording */
+/* صفحه‌ی ضبط زودهنگام | Early Record Screen: ۱۰۰ میلی‌ثانیه بعد از نگه‌داشتن، صفحه‌ی ضبط با دایره‌ی تار دیده می‌شود تا دکمه خراب به نظر نرسد؛ وقتی دوربین آماده شد تصویر جای دایره‌ی تار می‌آید و ضبط بلافاصله شروع می‌شود */
+function recPre(o){const u=recUI();o.pre=1;o.shown=true;S.sendHold=true;u.pv.innerHTML="";u.bar.innerHTML='<i class="vmdot"></i><span class="vmt">0:00,00</span><span class="vmsl"></span>';const sl=u.bar.querySelector(".vmsl");o.sl=sl;recPlace(o);sl.textContent=o.right?"‹ "+tr("Slide to cancel"):tr("Slide to cancel")+" ›";u.lk.className="vmlk";u.lk.innerHTML=ic("lock",18)+I.chev;u.lk.style.transform="";u.btn.innerHTML=ic("video",26);u.btn.style.transition="none";u.btn.style.transform="scale(1.5)";void u.btn.offsetWidth;u.btn.style.transition="";u.pg.style.strokeDashoffset="307.9";u.d.classList.remove("ps");u.d.classList.add("on","vmpre");try{navigator.vibrate&&navigator.vibrate(12)}catch(e){}}
 function recShow(o){const u=recUI();o.shown=true;S.sendHold=true;
  u.pv.innerHTML="";u.pv.append(o.rec.v);o.rec.v.classList.toggle("mir",o.facing==="user");o.rec.v.play().catch(()=>{});
  u.bar.innerHTML='<i class="vmdot"></i><span class="vmt">0:00,00</span><span class="vmsl"></span>';
  const sl=u.bar.querySelector(".vmsl");o.sl=sl;recPlace(o);sl.textContent=o.right?"‹ "+tr("Slide to cancel"):tr("Slide to cancel")+" ›";
  u.lk.className="vmlk";u.lk.innerHTML=ic("lock",18)+I.chev;u.lk.style.transform="";
  u.btn.innerHTML=ic("video",26);u.btn.style.transition="none";u.btn.style.transform="scale(1.5)";void u.btn.offsetWidth;u.btn.style.transition="";
- u.pg.style.strokeDashoffset="307.9";u.d.classList.remove("ps");u.d.classList.add("on");recTorchLook(o);
+ u.pg.style.strokeDashoffset="307.9";u.d.classList.remove("ps","vmpre");u.d.classList.add("on");recTorchLook(o);
  try{navigator.vibrate&&navigator.vibrate(12)}catch(e){}
  const tk=u.bar.querySelector(".vmt");
  o.iv=setInterval(()=>{const s=o.rec.seconds;tk.textContent=fT(s);u.pg.style.strokeDashoffset=(307.9*(1-Math.min(1,s/MP.videoMsg.maxSec))).toFixed(1);/* سقف یک دقیقه | One Minute Limit */if(s>=MP.videoMsg.maxSec){clearInterval(o.iv);if(!o.locked)recLock(o);toast("Time limit reached");recStop(o)}},50)}
 /* بستن صفحه | Hide Record Screen */
-function recHide(o){clearInterval(o.iv);if(UI){UI.d.classList.remove("on","ps","pv","sf");recPvClean(o);UI.pv.innerHTML="";UI.btn.style.transform="";UI.lk.style.transform=""}if(V===o)V=null;setTimeout(()=>{S.sendHold=false},400)}
+function recHide(o){clearInterval(o.iv);if(UI){UI.d.classList.remove("on","ps","pv","sf","vmpre");recPvClean(o);UI.pv.innerHTML="";UI.btn.style.transform="";UI.lk.style.transform=""}if(V===o)V=null;setTimeout(()=>{S.sendHold=false},400)}
 /* قفل | Lock */
 function recLock(o){o.locked=true;const u=UI;u.btn.style.transition="";u.btn.style.transform="";u.btn.innerHTML=ic("send",24);
  u.lk.className="vmlk pz";u.lk.style.transform="";u.lk.style.top=(parseFloat(u.btn.style.top)-14-44)+"px";u.lk.innerHTML='<i style="width:16px;height:16px;border-radius:4px;background:var(--red);display:block"></i>';
@@ -5949,7 +5997,7 @@ async function sendVM(res){
  /* آپلود ویدیو مسیج | Upload Video Message */
  if(LK_MODE==="real"&&(c.uid||c.gid)&&LKA.ok&&c.id!==2){/* گروه و کانال | Group And Channel */try{tmpTm=lkNow();tmpD=addMsg("me",lkEnc({k:"vmsg",it:[it]}),tmpTm,0,rp1);/* ثبت آپلود ویدیو مسیج | Register Video Upload */var vP=window.vpReg(c,"vm",it,tmpTm,()=>tmpD,v=>{tmpD=v},()=>{cancelled=1},nd=>{vmupStart(nd,vP.cancel);vmupSet(nd,vP.p)});vmupStart(tmpD,vP.cancel)}catch(e){tmpD=null}
   const tU0=Date.now(),fp=vmFrame(res.blob,res.duration).then(f=>f?lkTinyB64(f,2400):"").catch(()=>"");
-  try{rf=await LKA.upFile(res.blob,res.name||"video-message.mp4",p=>{if(vP)vP.p=p;vmupSet(tmpD,p)})}catch(er){if(vP)vP.done=1;if(tmpD)tmpD.remove();toast("Upload failed ["+String((er&&er.message)||er).slice(0,120)+"]");return}
+  try{rf=await LKA.upFile(res.blob,res.name||"video-message.mp4",p=>{if(vP)vP.p=p;vmupSet(tmpD,p)}).finally(lkActStart(c,8))}catch(er){if(vP)vP.done=1;if(tmpD)tmpD.remove();toast("Upload failed ["+String((er&&er.message)||er).slice(0,120)+"]");return}
   if(cancelled){if(rf)LKA.delFile(rf).catch(()=>{});return}try{await Promise.race([putP,new Promise(ok=>setTimeout(ok,5000))])}catch(e){}
   if(rf){it.rf=rf;it.r=1;(CFG.dl=CFG.dl||{})[id]=1;try{const tn=await fp;if(tn)it.bl=tn}catch(e){}}}
  const text=lkEnc({k:"vmsg",it:[it]}),now=tmpTm||lkNow();
@@ -5966,11 +6014,12 @@ snd.addEventListener("pointerdown",e=>{
  if(e.pointerType==="mouse"&&e.button!==0)return;
  const o=V={sx:e.clientX,sy:e.clientY,pid:e.pointerId,t0:Date.now(),up:0,facing:"user"};
  snd.style.touchAction="none";try{snd.setPointerCapture(e.pointerId)}catch(_){}
- o.go=setTimeout(async()=>{if(o.up||o.done)return;o.starting=1;let r;
-  try{r=await vmRec(o)}catch(err){o.done=1;if(V===o)V=null;toast("Camera or microphone access denied");return}
-  o.rec=r;o.starting=0;
-  if(o.up&&!o.locked){o.done=1;try{await r.cancel()}catch(_){}if(V===o)V=null;return}
-  recShow(o)},220)});
+ o.go=setTimeout(async()=>{if(o.up||o.done)return;o.starting=1;recPre(o);let r;
+ try{r=await vmRec(o)}catch(err){o.done=1;recHide(o);if(V===o)V=null;toast("Camera or microphone access denied");return}
+ o.rec=r;o.starting=0;
+ if(o.done){try{await r.cancel()}catch(_){}return}
+ if(o.up&&!o.locked){o.done=1;try{await r.cancel()}catch(_){}recHide(o);if(V===o)V=null;return}
+ recShow(o);if(o.locked)recLock(o)},100)});
 /* حرکت انگشت | Finger Move */
 snd.addEventListener("pointermove",e=>{const o=V;if(!o||o.up||o.locked||!o.shown||e.pointerId!==o.pid)return;
  const dx=e.clientX-o.sx,dy=e.clientY-o.sy,sg=o.right?1:-1,sd=Math.max(0,-dx*sg);
@@ -5982,7 +6031,7 @@ snd.addEventListener("pointermove",e=>{const o=V;if(!o||o.up||o.locked||!o.shown
 const vmUp=e=>{const o=V;if(!o||e.pointerId!==o.pid)return;
  if(o.locked){o.pid=-1;S.sendHold=true;setTimeout(()=>{S.sendHold=false},400);return}
  o.up=Date.now();clearTimeout(o.go);
- if(!o.rec){if(!o.starting){o.done=1;V=null}return}
+ if(!o.rec){if(!o.starting){o.done=1;V=null}else if(o.pre)recHide(o);return}
  if(!o.shown)return;
  S.sendHold=true;setTimeout(()=>{S.sendHold=false},400);
  if(e.type==="pointercancel")recDiscard(o);else recFinish(o)};
