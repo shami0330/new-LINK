@@ -5642,7 +5642,7 @@ vn.addEventListener("contextmenu",e=>e.preventDefault());
   else if(s.s==='je'){if(PEND&&PEND.uid===s.a){PEND=null;bnHide()}if(J&&J.uid===s.a){const g=guest();end(0,J.on?'Listening together ended':'');if(g&&mu)muStop()}}
   else if(s.s==='jh'){if(J&&J.role==='host'&&J.uid===s.a)J.hb=t}
   else if(s.s==='js'){if(guest()&&J.uid===s.a){J.hb=t;G.s={id:s.id,n:s.n,pl:s.pl?1:0,p:+s.p||0};G.at=t;sync()}}}catch(e){}}
- function sub(){try{if(!window.LKA||!LKA.ok||!meId())return;const cl=LKA.client();if(!cl||cl===subC)return;subC=cl;cl.subscribe(['tablesdb.'+DBN+'.tables.'+TBL+'.rows','databases.'+DBN+'.collections.'+TBL+'.documents'],onEv)}catch(e){subC=null}}
+ function sub(){try{if(typeof LKA==='undefined'||!LKA.ok||!meId())return;const cl=LKA.client();if(!cl||cl===subC)return;subC=cl;cl.subscribe(['tablesdb.'+DBN+'.tables.'+TBL+'.rows','databases.'+DBN+'.collections.'+TBL+'.documents'],onEv)}catch(e){subC=null}}
  setInterval(sub,3000);sub();
   /* ضربان و ارسال وضعیت | Heartbeat & State Send */
  setInterval(()=>{try{
