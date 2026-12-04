@@ -5573,13 +5573,15 @@ document.addEventListener("click",e=>{if(vLpGo&&vn.contains(e.target)){e.stopPro
 vn.addEventListener("contextmenu",e=>e.preventDefault());
 /* ===== شنیدن همزمان موزیک | Listen Together (Jam): دکمه کنار شافل؛ درخواست‌دهنده (Host) کنترل می‌کند و مخاطب (Guest) همزمان گوش می‌دهد؛ سیگنال از ردیف kind=jam در جدول messages می‌گذرد (در چت عادی و چت لحظه‌ای کار می‌کند) ===== */
 (function(){
- try{Object.assign(FA,{"Listen together":"شنیدن همزمان","wants to listen to music together":"می\u200cخواهد همزمان با شما موزیک گوش کند","Listen together request sent":"درخواست شنیدن همزمان ارسال شد","Listening together started":"شنیدن همزمان شروع شد","Listening together ended":"شنیدن همزمان پایان یافت","Only the host controls the music":"فقط درخواست\u200cدهنده موزیک را کنترل می\u200cکند","Play a song first":"اول یک آهنگ پخش کنید","Listen together works in private chats":"شنیدن همزمان فقط در گفتگوی خصوصی کار می\u200cکند","Connect to the server first":"اول به سرور وصل شوید","Tap to join the music":"برای پیوستن به موزیک بزنید","Join":"پیوستن","Waiting for reply…":"در انتظار پاسخ…","Accept":"تأیید","Decline":"رد","Request declined":"درخواست رد شد","No response":"پاسخی نیامد"})}catch(e){}
+ try{Object.assign(FA,{"Listen together":"شنیدن همزمان","wants to listen to music together":"می\u200cخواهد همزمان با شما موزیک گوش کند","Listen together request sent":"درخواست شنیدن همزمان ارسال شد","Listening together started":"شنیدن همزمان شروع شد","Listening together ended":"شنیدن همزمان پایان یافت","Only the host controls the music":"فقط درخواست\u200cدهنده موزیک را کنترل می\u200cکند","Play a song first":"اول یک آهنگ پخش کنید","Listen together works in private chats":"شنیدن همزمان فقط در گفتگوی خصوصی کار می\u200cکند","Connect to the server first":"اول به سرور وصل شوید","Tap to join the music":"برای پیوستن به موزیک بزنید","Join":"پیوستن","Waiting for reply…":"در انتظار پاسخ…","Accept":"تأیید","Decline":"رد","Request declined":"درخواست رد شد","No response":"پاسخی نیامد","Delivered":"به دست مخاطب رسید"})}catch(e){}
  const DBN='link',TBL='messages';
  const pk=(a,b)=>[a,b].sort().join('_');
  const h32=s=>{let h=[2166136261,2654435761,1597334677,3812015801];for(let i=0;i<s.length;i++){const c=s.charCodeAt(i);for(let k=0;k<4;k++)h[k]=Math.imul(h[k]^c,16777619+k*2)>>>0}return h.map(x=>x.toString(16).padStart(8,'0')).join('')};
  const meId=()=>(S.user&&S.user.id)||null;
  const real=()=>{try{return LK_MODE==='real'&&!!meId()&&LKA.ok}catch(e){return false}};
  const cidOf=u=>h32(pk(meId(),u));
+ /* شناسه‌ی ردیف سیگنال | Signal Row Id: پیشوند تازه تا ردیف قدیمیِ احتمالاً با دسترسی محدود کنار برود (new prefix so an old row with restricted permissions is skipped) */
+ const JID=c=>h32('jm2'+c);
  const now=()=>performance.now();
  let J=null,PEND=null,lastS=null,subC=null,bnT=0,OUT=null,INC=null,PT=0;
  const G={s:null,at:0,lk:0,bad:0,jb:0};
@@ -5609,9 +5611,9 @@ vn.addEventListener("contextmenu",e=>e.preventDefault());
   r.appendChild(y);r.appendChild(n);d.appendChild(b);d.appendChild(r);INC=d;addCard(d)}
  setInterval(()=>{try{showIn()}catch(e){}},700);
  /* ارسال به سرور (ترتیبی) | Server Send (ordered queue) */
- async function push(o,cid){const me=meId();if(!me||!cid)return;const A=window.Appwrite,db=LKA.db(),id=h32('jam'+cid),txt=JSON.stringify(Object.assign({a:me,t:Date.now(),j:1},o)),up=()=>db.updateRow({databaseId:DBN,tableId:TBL,rowId:id,data:{text:txt,senderId:me}});
+ async function push(o,cid){const me=meId();if(!me||!cid)return;const A=window.Appwrite,db=LKA.db(),id=JID(cid),txt=JSON.stringify(Object.assign({a:me,t:Date.now(),j:1},o)),up=()=>db.updateRow({databaseId:DBN,tableId:TBL,rowId:id,data:{text:txt,senderId:me}});
   try{await up()}catch(e){if(e.code!==404){fail(e);return}try{await db.createRow({databaseId:DBN,tableId:TBL,rowId:id,data:{chatId:cid,senderId:me,kind:'rt',text:txt},permissions:[A.Permission.read(A.Role.users()),A.Permission.update(A.Role.users())]})}catch(e2){if(e2.code!==409){fail(e2);return}try{await up()}catch(e3){fail(e3)}}}}
- const fail=e=>{try{console.warn(e)}catch(_){}toast('Jam: '+String((e&&e.message)||e).slice(0,90))};
+ const fail=e=>{try{console.warn(e)}catch(_){}const m=String((e&&e.message)||e).slice(0,90);if(OUT&&J&&!J.on){const o=OUT;OUT=null;clearTimeout(J.pt);J=null;fin(o,'Jam: '+m);ui()}else toast('Jam: '+m)};
  let Q=[],rb=0;
  async function run(){if(rb)return;rb=1;while(Q.length){const x=Q.shift();try{await push(x.o,x.c)}catch(e){}}rb=0}
  function put(o,c){if(o.s==='js')Q=Q.filter(x=>x.o.s!=='st');Q.push({o:o,c:c});run()}
@@ -5653,10 +5655,10 @@ vn.addEventListener("contextmenu",e=>e.preventDefault());
   /* رویداد دریافتی | Incoming Event */
  function onEv(ev,pl){try{const p=ev.payload||{};if(p.kind!=='rt')return;if((ev.events||[]).some(e=>/\.delete$/.test(e)))return;let s;try{s=JSON.parse(p.text)}catch(e){return}
   const me=meId();if(!me||!s||!s.j||!s.a||s.a===me||h32(pk(me,s.a))!==p.chatId)return;if(pl&&Date.now()-(+s.t||0)>90000)return;const k=p.chatId+'|'+s.a+'|'+s.t+'|'+s.s;if(SEEN.has(k))return;SEEN.add(k);if(SEEN.size>300)SEEN.delete(SEEN.values().next().value);const t=now();
-  if(s.s==='jq'){if(J){put({s:'jn'},p.chatId);return}dropIn();const c=CHATS.find(x=>x.uid===s.a),q=PEND={uid:s.a,cid:p.chatId,id:s.id,n:s.n,p:s.p,pl:s.pl};
+  if(s.s==='jq'){if(J){put({s:'jn'},p.chatId);return}put({s:'ja'},p.chatId);dropIn();const c=CHATS.find(x=>x.uid===s.a),q=PEND={uid:s.a,cid:p.chatId,id:s.id,n:s.n,p:s.p,pl:s.pl};
    PT=setTimeout(()=>{if(PEND===q){PEND=null;dropIn()}},90000);
    if(inChat(q.uid))showIn();else toast(((c&&c.n)||'')+' '+tr('wants to listen to music together'))}
-  else if(s.s==='jy'){if(J&&J.role==='host'&&!J.on&&J.uid===s.a){J.on=1;J.hb=t;clearTimeout(J.pt);lastS=null;ui();if(OUT){fin(OUT,'Listening together started');OUT=null}else toast('Listening together started')}}
+  else if(s.s==='ja'){if(J&&J.role==='host'&&!J.on&&J.uid===s.a&&OUT){const sm=OUT.querySelector('small');if(sm)sm.textContent=tr('Delivered')+' — '+tr('Waiting for reply…')}}else if(s.s==='jy'){if(J&&J.role==='host'&&!J.on&&J.uid===s.a){J.on=1;J.hb=t;clearTimeout(J.pt);lastS=null;ui();if(OUT){fin(OUT,'Listening together started');OUT=null}else toast('Listening together started')}}
   else if(s.s==='jn'){if(J&&J.role==='host'&&!J.on&&J.uid===s.a){if(OUT){fin(OUT,'Request declined');OUT=null;end(0)}else end(0,'Request declined')}}
   else if(s.s==='je'){if(PEND&&PEND.uid===s.a){PEND=null;dropIn();bnHide()}if(J&&J.uid===s.a){const g=guest();end(0,J.on?'Listening together ended':'');if(g&&mu)muStop()}}
   else if(s.s==='jh'){if(J&&J.role==='host'&&J.uid===s.a)J.hb=t}
@@ -5670,7 +5672,7 @@ vn.addEventListener("contextmenu",e=>e.preventDefault());
   try{
    const A=window.Appwrite,db=LKA.db();let ids=[];
    if(J&&J.cid)ids=[J.cid];else if(idle)ids=CHATS.filter(c=>c.ty==='pv'&&c.uid).slice(0,50).map(c=>cidOf(c.uid));
-   ids=ids.map(c=>h32('jam'+c));
+   ids=ids.map(JID);
    if(ids.length){const r=await db.listRows({databaseId:DBN,tableId:TBL,queries:[A.Query.equal('$id',ids),A.Query.limit(100)]});(r.rows||[]).forEach(x=>onEv({payload:{kind:x.kind,text:x.text,chatId:x.chatId},events:[]},1))}
   }catch(e){}
   pg=0}
