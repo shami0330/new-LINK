@@ -5573,7 +5573,7 @@ document.addEventListener("click",e=>{if(vLpGo&&vn.contains(e.target)){e.stopPro
 vn.addEventListener("contextmenu",e=>e.preventDefault());
 /* ===== شنیدن همزمان موزیک | Listen Together (Jam): دکمه کنار شافل؛ درخواست‌دهنده (Host) کنترل می‌کند و مخاطب (Guest) همزمان گوش می‌دهد؛ سیگنال از ردیف kind=jam در جدول messages می‌گذرد (در چت عادی و چت لحظه‌ای کار می‌کند) ===== */
 (function(){
- try{Object.assign(FA,{"Listen together":"شنیدن همزمان","wants to listen to music together":"می\u200cخواهد همزمان با شما موزیک گوش کند","Listen together request sent":"درخواست شنیدن همزمان ارسال شد","Listening together started":"شنیدن همزمان شروع شد","Listening together ended":"شنیدن همزمان پایان یافت","Only the host controls the music":"فقط درخواست\u200cدهنده موزیک را کنترل می\u200cکند","Play a song first":"اول یک آهنگ پخش کنید","Listen together works in private chats":"شنیدن همزمان فقط در گفتگوی خصوصی کار می\u200cکند","Connect to the server first":"اول به سرور وصل شوید","Tap to join the music":"برای پیوستن به موزیک بزنید","Join":"پیوستن"})}catch(e){}
+ try{Object.assign(FA,{"Listen together":"شنیدن همزمان","wants to listen to music together":"می\u200cخواهد همزمان با شما موزیک گوش کند","Listen together request sent":"درخواست شنیدن همزمان ارسال شد","Listening together started":"شنیدن همزمان شروع شد","Listening together ended":"شنیدن همزمان پایان یافت","Only the host controls the music":"فقط درخواست\u200cدهنده موزیک را کنترل می\u200cکند","Play a song first":"اول یک آهنگ پخش کنید","Listen together works in private chats":"شنیدن همزمان فقط در گفتگوی خصوصی کار می\u200cکند","Connect to the server first":"اول به سرور وصل شوید","Tap to join the music":"برای پیوستن به موزیک بزنید","Join":"پیوستن","Waiting for reply…":"در انتظار پاسخ…","Accept":"تأیید","Decline":"رد","Request declined":"درخواست رد شد","No response":"پاسخی نیامد"})}catch(e){}
  const DBN='link',TBL='messages';
  const pk=(a,b)=>[a,b].sort().join('_');
  const h32=s=>{let h=[2166136261,2654435761,1597334677,3812015801];for(let i=0;i<s.length;i++){const c=s.charCodeAt(i);for(let k=0;k<4;k++)h[k]=Math.imul(h[k]^c,16777619+k*2)>>>0}return h.map(x=>x.toString(16).padStart(8,'0')).join('')};
@@ -5581,17 +5581,33 @@ vn.addEventListener("contextmenu",e=>e.preventDefault());
  const real=()=>{try{return LK_MODE==='real'&&!!meId()&&LKA.ok}catch(e){return false}};
  const cidOf=u=>h32(pk(meId(),u));
  const now=()=>performance.now();
- let J=null,PEND=null,lastS=null,subC=null,bnT=0;
+ let J=null,PEND=null,lastS=null,subC=null,bnT=0,OUT=null,INC=null,PT=0;
  const G={s:null,at:0,lk:0,bad:0,jb:0};
  const guest=()=>!!(J&&J.on&&J.role==='guest');
  /* ظاهر | Look: رنگ پلی هنگام پخش همزمان (سبز؛ در چت لحظه‌ای صورتی/بنفش) */
  const st=document.createElement('style');
- st.textContent='.lkmu:not(.vip) .mk{grid-template-columns:repeat(6,1fr)}#vnow.mu .vip .mk{grid-template-columns:repeat(7,1fr)}#vnow:not(.mu) .vxb[data-a=jam]{display:none}.lkmu .mjm{opacity:.6}.lkmu .mjm.on{opacity:1;color:var(--jm)}.lkmu .mjm.pd{animation:jmp 1s ease-in-out infinite}@keyframes jmp{50%{opacity:.25}}html{--jm:#34e08a}html.light{--jm:#12a150}html.rton{--jm:#ff9fd0}html.light.rton{--jm:#9b5cf0}html.lkjam .lkmu .mpp,html.lkjam #vnow.mu .vnp,html.lkjam #vnow.mu .vxb[data-a=play]{color:var(--jm)}html.lkjg .lkmu .msk{pointer-events:none}#jamBn{position:fixed;left:12px;right:12px;top:calc(env(safe-area-inset-top,0px) + 10px);z-index:100000;display:none;background:var(--card2);color:var(--txt);border-radius:18px;padding:12px 14px;font-size:14px;line-height:1.5;text-align:center;box-shadow:0 8px 26px rgba(0,0,0,.4)}#jamBn.on{display:block}#jamBn .jb{display:flex;gap:8px;margin-top:8px}#jamBn .jb div{flex:1;padding:7px 14px;border-radius:12px;font-weight:600;cursor:pointer;background:var(--card);color:var(--txt)}#jamBn .jb div.ok{background:var(--jm);color:#000}html.rton #jamBn{background:linear-gradient(135deg,rgba(62,50,154,.97),rgba(132,72,172,.97));color:#fff}html.rton #jamBn .jb div{background:rgba(255,255,255,.2);color:#fff}html.rton #jamBn .jb div.ok{background:linear-gradient(135deg,#ff8fc0,#b28dff 55%,#6f95ff);color:#fff}html.light.rton #jamBn{background:linear-gradient(135deg,rgba(255,255,255,.98),rgba(236,226,255,.98));color:#2a2f6e}html.light.rton #jamBn .jb div{background:rgba(178,141,255,.3);color:#2a2f6e}';
+ st.textContent='.lkmu:not(.vip) .mk{grid-template-columns:repeat(6,1fr)}#vnow.mu .vip .mk{grid-template-columns:repeat(7,1fr)}#vnow:not(.mu) .vxb[data-a=jam]{display:none}.lkmu .mjm{opacity:.6}.lkmu .mjm.on{opacity:1;color:var(--jm)}.lkmu .mjm.pd{animation:jmp 1s ease-in-out infinite}@keyframes jmp{50%{opacity:.25}}/* کارت درخواست مثل چت لحظه‌ای | Request Card Same As Realtime Chat */.rtq{align-self:center;flex-shrink:0;max-width:88%;background:var(--card2);color:var(--txt);border-radius:16px;padding:10px 14px;font-size:14px;line-height:1.5;text-align:center}.rtq b{display:block;font-weight:600}.rtq small{display:block;color:var(--sub);margin-top:2px}.rtq .rtb{display:flex;gap:8px;margin-top:8px}.rtq .rtb div{flex:1;padding:7px 14px;border-radius:12px;font-weight:600;cursor:pointer;background:var(--card);color:var(--txt)}.rtq .rtb div.ok{background:var(--blue);color:#fff}.rtq.done .rtb{display:none}html{--jm:#34e08a}html.light{--jm:#12a150}html.rton{--jm:#ff9fd0}html.light.rton{--jm:#9b5cf0}html.lkjam .lkmu .mpp,html.lkjam #vnow.mu .vnp,html.lkjam #vnow.mu .vxb[data-a=play]{color:var(--jm)}html.lkjg .lkmu .msk{pointer-events:none}#jamBn{position:fixed;left:12px;right:12px;top:calc(env(safe-area-inset-top,0px) + 10px);z-index:100000;display:none;background:var(--card2);color:var(--txt);border-radius:18px;padding:12px 14px;font-size:14px;line-height:1.5;text-align:center;box-shadow:0 8px 26px rgba(0,0,0,.4)}#jamBn.on{display:block}#jamBn .jb{display:flex;gap:8px;margin-top:8px}#jamBn .jb div{flex:1;padding:7px 14px;border-radius:12px;font-weight:600;cursor:pointer;background:var(--card);color:var(--txt)}#jamBn .jb div.ok{background:var(--jm);color:#000}html.rton #jamBn{background:linear-gradient(135deg,rgba(62,50,154,.97),rgba(132,72,172,.97));color:#fff}html.rton #jamBn .jb div{background:rgba(255,255,255,.2);color:#fff}html.rton #jamBn .jb div.ok{background:linear-gradient(135deg,#ff8fc0,#b28dff 55%,#6f95ff);color:#fff}html.light.rton #jamBn{background:linear-gradient(135deg,rgba(255,255,255,.98),rgba(236,226,255,.98));color:#2a2f6e}html.light.rton #jamBn .jb div{background:rgba(178,141,255,.3);color:#2a2f6e}';
  document.head.appendChild(st);
  /* نوار درخواست | Request Banner */
  const bn=document.createElement('div');bn.id='jamBn';bn.innerHTML='<div class="jt"></div><div class="jb"></div>';(document.body||document.documentElement).appendChild(bn);
  const bnHide=()=>{clearTimeout(bnT);bn.classList.remove('on')};
  function bnShow(txt,btns,ms){clearTimeout(bnT);bn.querySelector('.jt').textContent=txt;const jb=bn.querySelector('.jb');jb.innerHTML='';btns.forEach(b=>{const d=document.createElement('div');d.textContent=tr(b[0]);if(b[2])d.className='ok';d.onclick=()=>{bnHide();b[1]()};jb.appendChild(d)});bn.classList.add('on');if(ms)bnT=setTimeout(()=>{bnHide();PEND=null},ms)}
+ /* کارت درخواست داخل گفتگو | Request Card In Chat: همان شکل و همان جای درخواست چت لحظه‌ای (وسط پیام‌های گفتگو) */
+ const msgs=()=>document.getElementById('msgs');
+ const inChat=u=>{try{const C=document.getElementById('chat');if(!C||!C.classList.contains('on'))return false;const c=CHATS.find(x=>x.id===S.openId);return !!c&&c.uid===u}catch(e){return false}};
+ function rtq(cls){const d=document.createElement('div');d.className='rtq '+cls;return d}
+ function addCard(d){const M=msgs();if(!M)return false;M.appendChild(d);M.scrollTop=M.scrollHeight;return true}
+ function fin(x,key){if(!x)return;x.classList.add('done');let s=x.querySelector('small');if(!s){s=document.createElement('small');x.appendChild(s)}s.textContent=tr(key)}
+ function dropIn(){clearTimeout(PT);if(INC){try{INC.remove()}catch(e){}INC=null}}
+ function showIn(){
+  if(!PEND||(INC&&INC.isConnected)||!inChat(PEND.uid))return;
+  const q=PEND,c=CHATS.find(x=>x.uid===q.uid),d=rtq('in'),b=document.createElement('b'),r=document.createElement('div'),y=document.createElement('div'),n=document.createElement('div');
+  b.textContent=((c&&c.n)||'')+' '+tr('wants to listen to music together');
+  r.className='rtb';y.className='ok';y.textContent=tr('Accept');n.textContent=tr('Decline');
+  y.onclick=()=>{if(PEND!==q)return;clearTimeout(PT);INC=null;accept(q);fin(d,J&&J.role==='guest'?'Listening together started':'Request declined')};
+  n.onclick=()=>{if(PEND!==q)return;clearTimeout(PT);PEND=null;INC=null;fin(d,'Request declined');put({s:'jn'},q.cid)};
+  r.appendChild(y);r.appendChild(n);d.appendChild(b);d.appendChild(r);INC=d;addCard(d)}
+ setInterval(()=>{try{showIn()}catch(e){}},700);
  /* ارسال به سرور (ترتیبی) | Server Send (ordered queue) */
  async function push(o,cid){const me=meId();if(!me||!cid)return;const A=window.Appwrite,db=LKA.db(),id=h32('jam'+cid),txt=JSON.stringify(Object.assign({a:me,t:Date.now(),j:1},o)),up=()=>db.updateRow({databaseId:DBN,tableId:TBL,rowId:id,data:{text:txt,senderId:me}});
   try{await up()}catch(e){if(e.code!==404){fail(e);return}try{await db.createRow({databaseId:DBN,tableId:TBL,rowId:id,data:{chatId:cid,senderId:me,kind:'rt',text:txt},permissions:[A.Permission.read(A.Role.users()),A.Permission.update(A.Role.users())]})}catch(e2){if(e2.code!==409){fail(e2);return}try{await up()}catch(e3){fail(e3)}}}}
@@ -5612,9 +5628,11 @@ vn.addEventListener("contextmenu",e=>e.preventDefault());
   if(!real()){toast('Connect to the server first');return}
   J={role:'host',uid:c.uid,cid:cidOf(c.uid),on:0,hb:now(),lh:0,nm:0};lastS=null;
   put({s:'jq',id:mu.id,n:mu.name,p:mu.a.currentTime,pl:mu.a.paused?0:1},J.cid);
-  J.pt=setTimeout(()=>{if(J&&!J.on){J=null;toast('No response');ui()}},90000);
-  toast('Listen together request sent');ui()}
- function end(send,msg){const j=J;if(!j)return;J=null;clearTimeout(j.pt);lastS=null;G.s=null;G.bad=0;if(!PEND)bnHide();if(send)put({s:'je'},j.cid);ui();if(msg)toast(msg)}
+  OUT=null;
+  if(inChat(c.uid)){const o=rtq('out'),b=document.createElement('b'),sm=document.createElement('small');b.textContent=tr('Listen together request sent');sm.textContent=tr('Waiting for reply…');o.appendChild(b);o.appendChild(sm);OUT=o;addCard(o)}else toast('Listen together request sent');
+  J.pt=setTimeout(()=>{if(J&&!J.on){J=null;if(OUT){fin(OUT,'No response');OUT=null}else toast('No response');ui()}},90000);
+  ui()}
+ function end(send,msg){const j=J;if(!j)return;J=null;if(OUT){try{OUT.remove()}catch(e){}OUT=null}clearTimeout(j.pt);lastS=null;G.s=null;G.bad=0;if(!PEND)bnHide();if(send)put({s:'je'},j.cid);ui();if(msg)toast(msg)}
   /* مخاطب | Guest: پذیرش */
  function accept(q){if(J)return;J={role:'guest',uid:q.uid,cid:q.cid,on:1,hb:now(),lh:now()};PEND=null;G.s={id:q.id,n:q.n,pl:q.pl?1:0,p:q.p||0};G.at=now();G.bad=0;put({s:'jy'},q.cid);ui();toast('Listening together started');sync()}
   /* همگام‌سازی مخاطب با درخواست‌دهنده | Guest Follows Host */
@@ -5635,11 +5653,12 @@ vn.addEventListener("contextmenu",e=>e.preventDefault());
   /* رویداد دریافتی | Incoming Event */
  function onEv(ev){try{const p=ev.payload||{};if(p.kind!=='rt')return;if((ev.events||[]).some(e=>/\.delete$/.test(e)))return;let s;try{s=JSON.parse(p.text)}catch(e){return}
   const me=meId();if(!me||!s||!s.j||!s.a||s.a===me||h32(pk(me,s.a))!==p.chatId)return;const t=now();
-  if(s.s==='jq'){if(J){put({s:'jn'},p.chatId);return}const c=CHATS.find(x=>x.uid===s.a),q=PEND={uid:s.a,cid:p.chatId,id:s.id,n:s.n,p:s.p,pl:s.pl};
-   bnShow(((c&&c.n)||'')+' '+tr('wants to listen to music together'),[['Accept',()=>accept(q),1],['Decline',()=>{PEND=null;put({s:'jn'},q.cid)}]],90000)}
-  else if(s.s==='jy'){if(J&&J.role==='host'&&!J.on&&J.uid===s.a){J.on=1;J.hb=t;clearTimeout(J.pt);lastS=null;ui();toast('Listening together started')}}
-  else if(s.s==='jn'){if(J&&J.role==='host'&&!J.on&&J.uid===s.a){end(0,'Request declined')}}
-  else if(s.s==='je'){if(PEND&&PEND.uid===s.a){PEND=null;bnHide()}if(J&&J.uid===s.a){const g=guest();end(0,J.on?'Listening together ended':'');if(g&&mu)muStop()}}
+  if(s.s==='jq'){if(J){put({s:'jn'},p.chatId);return}dropIn();const c=CHATS.find(x=>x.uid===s.a),q=PEND={uid:s.a,cid:p.chatId,id:s.id,n:s.n,p:s.p,pl:s.pl};
+   PT=setTimeout(()=>{if(PEND===q){PEND=null;dropIn()}},90000);
+   if(inChat(q.uid))showIn();else toast(((c&&c.n)||'')+' '+tr('wants to listen to music together'))}
+  else if(s.s==='jy'){if(J&&J.role==='host'&&!J.on&&J.uid===s.a){J.on=1;J.hb=t;clearTimeout(J.pt);lastS=null;ui();if(OUT){fin(OUT,'Listening together started');OUT=null}else toast('Listening together started')}}
+  else if(s.s==='jn'){if(J&&J.role==='host'&&!J.on&&J.uid===s.a){if(OUT){fin(OUT,'Request declined');OUT=null;end(0)}else end(0,'Request declined')}}
+  else if(s.s==='je'){if(PEND&&PEND.uid===s.a){PEND=null;dropIn();bnHide()}if(J&&J.uid===s.a){const g=guest();end(0,J.on?'Listening together ended':'');if(g&&mu)muStop()}}
   else if(s.s==='jh'){if(J&&J.role==='host'&&J.uid===s.a)J.hb=t}
   else if(s.s==='js'){if(guest()&&J.uid===s.a){J.hb=t;G.s={id:s.id,n:s.n,pl:s.pl?1:0,p:+s.p||0};G.at=t;sync()}}}catch(e){}}
  function sub(){try{if(typeof LKA==='undefined'||!LKA.ok||!meId())return;const cl=LKA.client();if(!cl||cl===subC)return;subC=cl;cl.subscribe(['tablesdb.'+DBN+'.tables.'+TBL+'.rows','databases.'+DBN+'.collections.'+TBL+'.documents'],onEv)}catch(e){subC=null}}
