@@ -5651,8 +5651,8 @@ vn.addEventListener("contextmenu",e=>e.preventDefault());
   if(Math.abs(a.currentTime-t)>1.2){try{a.currentTime=Math.max(0,t)}catch(e){}}
   if(G.s.pl){if(a.paused&&!(typeof cur!=='undefined'&&cur))a.play().catch(()=>{})}else if(!a.paused)a.pause()}
   /* رویداد دریافتی | Incoming Event */
- function onEv(ev){try{const p=ev.payload||{};if(p.kind!=='rt')return;if((ev.events||[]).some(e=>/\.delete$/.test(e)))return;let s;try{s=JSON.parse(p.text)}catch(e){return}
-  const me=meId();if(!me||!s||!s.j||!s.a||s.a===me||h32(pk(me,s.a))!==p.chatId)return;const t=now();
+ function onEv(ev,pl){try{const p=ev.payload||{};if(p.kind!=='rt')return;if((ev.events||[]).some(e=>/\.delete$/.test(e)))return;let s;try{s=JSON.parse(p.text)}catch(e){return}
+  const me=meId();if(!me||!s||!s.j||!s.a||s.a===me||h32(pk(me,s.a))!==p.chatId)return;if(pl&&Date.now()-(+s.t||0)>90000)return;const k=p.chatId+'|'+s.a+'|'+s.t+'|'+s.s;if(SEEN.has(k))return;SEEN.add(k);if(SEEN.size>300)SEEN.delete(SEEN.values().next().value);const t=now();
   if(s.s==='jq'){if(J){put({s:'jn'},p.chatId);return}dropIn();const c=CHATS.find(x=>x.uid===s.a),q=PEND={uid:s.a,cid:p.chatId,id:s.id,n:s.n,p:s.p,pl:s.pl};
    PT=setTimeout(()=>{if(PEND===q){PEND=null;dropIn()}},90000);
    if(inChat(q.uid))showIn();else toast(((c&&c.n)||'')+' '+tr('wants to listen to music together'))}
@@ -5662,6 +5662,19 @@ vn.addEventListener("contextmenu",e=>e.preventDefault());
   else if(s.s==='jh'){if(J&&J.role==='host'&&J.uid===s.a)J.hb=t}
   else if(s.s==='js'){if(guest()&&J.uid===s.a){J.hb=t;G.s={id:s.id,n:s.n,pl:s.pl?1:0,p:+s.p||0};G.at=t;sync()}}}catch(e){}}
  function sub(){try{if(typeof LKA==='undefined'||!LKA.ok||!meId())return;const cl=LKA.client();if(!cl||cl===subC)return;subC=cl;cl.subscribe(['tablesdb.'+DBN+'.tables.'+TBL+'.rows','databases.'+DBN+'.collections.'+TBL+'.documents'],onEv)}catch(e){subC=null}}
+ /* پشتیبان realtime | Realtime Fallback: اگر رویداد زنده نرسید، ردیف سیگنال هر چند ثانیه خوانده می‌شود؛ رویداد تکراری یک‌بار پردازش می‌شود (if the live event does not arrive the signal row is read every few seconds; a duplicate is handled once) */
+ const SEEN=new Set();
+ let pg=0,pn=0;
+ async function poll(idle){
+  if(pg||document.hidden||!real())return;pg=1;
+  try{
+   const A=window.Appwrite,db=LKA.db();let ids=[];
+   if(J&&J.cid)ids=[J.cid];else if(idle)ids=CHATS.filter(c=>c.ty==='pv'&&c.uid).slice(0,50).map(c=>cidOf(c.uid));
+   ids=ids.map(c=>h32('jam'+c));
+   if(ids.length){const r=await db.listRows({databaseId:DBN,tableId:TBL,queries:[A.Query.equal('$id',ids),A.Query.limit(100)]});(r.rows||[]).forEach(x=>onEv({payload:{kind:x.kind,text:x.text,chatId:x.chatId},events:[]},1))}
+  }catch(e){}
+  pg=0}
+ setInterval(()=>{try{pn++;poll(pn%2===0)}catch(e){}},2500);
  setInterval(sub,3000);sub();
   /* ضربان و ارسال وضعیت | Heartbeat & State Send */
  setInterval(()=>{try{
