@@ -5431,6 +5431,7 @@ function muUi(){const d=mu&&mu.a,pl=!!d&&!d.paused,L=muCur(),ci=mu?L.findIndex(x
 /* توقف | Stop Music */
 function muStop(){if(mu){const a=mu.a;mu=null;try{a.pause();URL.revokeObjectURL(a.src)}catch(e){}}muUi()}
 /* پخش | Play Music */
+const MUEL=new Audio();MUEL.preload='auto';function muUnlock(){try{const e=MUEL;if(e._u)return;e._u=1;e.src='data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA=';const p=e.play();if(p&&p.then)p.then(()=>{if(e.src.indexOf('data:')===0)e.pause()}).catch(()=>{e._u=0})}catch(_){}}
 async function muPlay(id,name,f){
  if(mu&&mu.id===id){if(mu.a.paused)mu.a.play().catch(()=>{});else mu.a.pause();muUi();return}
  if(muBusy===id)return;muBusy=id;const keepL=mu&&mu.L,keepC=mu&&mu.c;
@@ -5439,7 +5440,7 @@ async function muPlay(id,name,f){
    /* آهنگ از سرور | Music From Server: اگر آهنگ روی گوشی نیست، از سرور گرفته می‌شود */if(!b){try{b=await lkFileGet(id,"",null,name)}catch(e){}}
    if(!b){toast("File removed from cache");return}
   if(!b.type)b=new Blob([b],{type:muMime(name||"")});
-  const a=new Audio(URL.createObjectURL(b));mu={a,id,name,L:(()=>{const L0=muList();return L0.some(x=>x.id===id)?L0:(keepL||L0)})(),c:(()=>muList().some(x=>x.id===id)?S.openId:(keepC!=null?keepC:S.openId))()};
+  const a=MUEL,ou=a.src;try{a.pause()}catch(e){}a.src=URL.createObjectURL(b);if(ou&&ou.indexOf('blob:')===0){try{URL.revokeObjectURL(ou)}catch(e){}}mu={a,id,name,L:(()=>{const L0=muList();return L0.some(x=>x.id===id)?L0:(keepL||L0)})(),c:(()=>muList().some(x=>x.id===id)?S.openId:(keepC!=null?keepC:S.openId))()};
   a.playbackRate=vSpd;a.ontimeupdate=muUi;a.onplay=a.onpause=muUi;a.onended=muEnded;
   a.onloadedmetadata=()=>{if(isFinite(a.duration))MD[id]=a.duration;muUi()};
   muMeta(id,b).then(muUi);
@@ -5609,7 +5610,7 @@ vn.addEventListener("contextmenu",e=>e.preventDefault());
   y.onclick=()=>{if(PEND!==q)return;clearTimeout(PT);INC=null;accept(q);fin(d,J&&J.role==='guest'?'Listening together started':'Request declined')};
   n.onclick=()=>{if(PEND!==q)return;clearTimeout(PT);PEND=null;INC=null;fin(d,'Request declined');put({s:'jn'},q.cid)};
   r.appendChild(y);r.appendChild(n);d.appendChild(b);d.appendChild(r);INC=d;addCard(d)}
- setInterval(()=>{try{showIn()}catch(e){}},700);
+ let bq=null;function reqBn(){const q=PEND;if(!q||bq===q||inChat(q.uid))return;bq=q;const c=CHATS.find(x=>x.uid===q.uid);bnShow(((c&&c.n)||'')+' '+tr('wants to listen to music together'),[['Decline',()=>{if(PEND!==q)return;clearTimeout(PT);PEND=null;bq=null;put({s:'jn'},q.cid)}],['Accept',()=>{if(PEND!==q)return;clearTimeout(PT);bq=null;accept(q)},1]],90000)}setInterval(()=>{try{if(PEND&&!inChat(PEND.uid)){if(!J)reqBn()}else{if(bq){if(PEND&&bq===PEND)bnHide();bq=null}showIn()}}catch(e){}},700);
  /* ارسال به سرور (ترتیبی) | Server Send (ordered queue) */
  async function push(o,cid){const me=meId();if(!me||!cid)return;const A=window.Appwrite,db=LKA.db(),id=JID(cid),txt=JSON.stringify(Object.assign({a:me,t:Date.now(),j:1},o)),up=()=>db.updateRow({databaseId:DBN,tableId:TBL,rowId:id,data:{text:txt,senderId:me}});
   try{await up()}catch(e){if(e.code!==404){fail(e);return}try{await db.createRow({databaseId:DBN,tableId:TBL,rowId:id,data:{chatId:cid,senderId:me,kind:'rt',text:txt},permissions:[A.Permission.read(A.Role.users()),A.Permission.update(A.Role.users())]})}catch(e2){if(e2.code!==409){fail(e2);return}try{await up()}catch(e3){fail(e3)}}}}
@@ -5636,7 +5637,7 @@ vn.addEventListener("contextmenu",e=>e.preventDefault());
   ui()}
  function end(send,msg){const j=J;if(!j)return;J=null;if(OUT){try{OUT.remove()}catch(e){}OUT=null}clearTimeout(j.pt);lastS=null;G.s=null;G.bad=0;if(!PEND)bnHide();if(send)put({s:'je'},j.cid);ui();if(msg)toast(msg)}
   /* مخاطب | Guest: پذیرش */
- function accept(q){if(J)return;J={role:'guest',uid:q.uid,cid:q.cid,on:1,hb:now(),lh:now()};PEND=null;G.s={id:q.id,n:q.n,pl:q.pl?1:0,p:q.p||0};G.at=now();G.bad=0;put({s:'jy'},q.cid);ui();toast('Listening together started');sync()}
+ function accept(q){if(J)return;muUnlock();J={role:'guest',uid:q.uid,cid:q.cid,on:1,hb:now(),lh:now()};PEND=null;G.s={id:q.id,n:q.n,pl:q.pl?1:0,p:q.p||0};G.at=now();G.bad=0;put({s:'jy'},q.cid);ui();toast('Listening together started');sync()}
   /* همگام‌سازی مخاطب با درخواست‌دهنده | Guest Follows Host */
  async function sync(){
   if(!guest()||!G.s||G.lk)return;
@@ -5646,9 +5647,9 @@ vn.addEventListener("contextmenu",e=>e.preventDefault());
    if(muBusy)return;
    G.lk=1;try{await muPlay(s0.id,s0.n)}catch(e){}G.lk=0;
    if(!guest())return;
-   if(!mu||mu.id!==s0.id){G.bad=now();G.jb=1;bnShow(tr('Tap to join the music'),[['Join',()=>{G.bad=0;sync()},1]],0);return}
+   if(!mu||mu.id!==s0.id){if(G.s&&G.s.id!==s0.id){G.bad=0;return}G.tr=(G.tr||0)+1;if(G.tr<6){G.bad=now()-6000;return}G.tr=0;G.bad=now();G.jb=1;bnShow(tr('Tap to join the music'),[['Join',()=>{G.bad=0;G.tr=0;muUnlock();sync()},1]],0);return}
    if(mu.id!==G.s.id)return}
-  if(G.jb){G.jb=0;if(!PEND)bnHide()}
+  G.tr=0;if(G.jb){G.jb=0;if(!PEND)bnHide()}
   const a=mu.a,t=G.s.p+(G.s.pl?(now()-G.at)/1000:0);
   if(Math.abs(a.currentTime-t)>1.2){try{a.currentTime=Math.max(0,t)}catch(e){}}
   if(G.s.pl){if(a.paused&&!(typeof cur!=='undefined'&&cur))a.play().catch(()=>{})}else if(!a.paused)a.pause()}
@@ -5657,7 +5658,7 @@ vn.addEventListener("contextmenu",e=>e.preventDefault());
   const me=meId();if(!me||!s||!s.j||!s.a||s.a===me||h32(pk(me,s.a))!==p.chatId)return;if(pl&&Date.now()-(+s.t||0)>90000)return;const k=p.chatId+'|'+s.a+'|'+s.t+'|'+s.s;if(SEEN.has(k))return;SEEN.add(k);if(SEEN.size>300)SEEN.delete(SEEN.values().next().value);const t=now();
   if(s.s==='jq'){if(J){put({s:'jn'},p.chatId);return}put({s:'ja'},p.chatId);dropIn();const c=CHATS.find(x=>x.uid===s.a),q=PEND={uid:s.a,cid:p.chatId,id:s.id,n:s.n,p:s.p,pl:s.pl};
    PT=setTimeout(()=>{if(PEND===q){PEND=null;dropIn()}},90000);
-   if(inChat(q.uid))showIn();else toast(((c&&c.n)||'')+' '+tr('wants to listen to music together'))}
+   if(inChat(q.uid))showIn();else reqBn()}
   else if(s.s==='ja'){if(J&&J.role==='host'&&!J.on&&J.uid===s.a&&OUT){const sm=OUT.querySelector('small');if(sm)sm.textContent=tr('Delivered')+' — '+tr('Waiting for reply…')}}else if(s.s==='jy'){if(J&&J.role==='host'&&!J.on&&J.uid===s.a){J.on=1;J.hb=t;clearTimeout(J.pt);lastS=null;ui();if(OUT){fin(OUT,'Listening together started');OUT=null}else toast('Listening together started')}}
   else if(s.s==='jn'){if(J&&J.role==='host'&&!J.on&&J.uid===s.a){if(OUT){fin(OUT,'Request declined');OUT=null;end(0)}else end(0,'Request declined')}}
   else if(s.s==='je'){if(PEND&&PEND.uid===s.a){PEND=null;dropIn();bnHide()}if(J&&J.uid===s.a){const g=guest();end(0,J.on?'Listening together ended':'');if(g&&mu)muStop()}}
