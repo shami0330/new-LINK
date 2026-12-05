@@ -5418,7 +5418,7 @@ async function muMeta(id,b){if(META[id])return META[id];const m=META[id]={t:"",a
 function muFill(el){const L=el.dataset.al?muAlb(el.closest(".b")):muList();el.querySelector(".mli").innerHTML='<div class="mah">'+tr("Music in this chat")+' · '+L.length+'</div>'+L.map(x=>'<div class="mr" data-mid="'+x.id+'" data-n="'+esc(x.n)+'"><span class="mri"></span><span class="mrn" dir="auto">'+esc((META[x.id]&&META[x.id].t)||muNm(x.n))+'</span><span class="mrd"></span></div>').join("");muUi()}
 /* بروزرسانی ظاهر | Refresh Player UI */
 function muUi(){const d=mu&&mu.a,pl=!!d&&!d.paused,L=muCur(),ci=mu?L.findIndex(x=>x.id===mu.id):-1,st=(e,t)=>{if(e.textContent!==t)e.textContent=t};
- document.querySelectorAll("#msgs .lkmu").forEach(el=>{const b=el.closest(".b"),al=el.dataset.al?muAlb(b):null,cu=al&&mu&&al.find(x=>x.id===mu.id),id=cu?cu.id:el.dataset.mid,on=!!mu&&mu.id===id,m=META[id]||{};if(cu&&el.dataset.mid!==id){el.dataset.mid=id;el.dataset.n=cu.n;const dl=el.querySelector(".lkdl");if(dl){dl.dataset.dl=id;dl.dataset.n=cu.n}}
+ const HM=muHomeEl();document.querySelectorAll("#msgs .lkmu").forEach(el=>{if(!el._own){el._own=el.dataset.mid;el._on=el.dataset.n}const b=el.closest(".b"),al=el.dataset.al?muAlb(b):null,hv=!!mu&&el===HM;let cu=null;if(hv)cu=(al&&al.find(x=>x.id===mu.id))||{id:mu.id,n:mu.name};else if(!al&&el.dataset.mid!==el._own)cu={id:el._own,n:el._on};const id=cu?cu.id:el.dataset.mid,on=hv,m=META[id]||{};if(cu&&el.dataset.mid!==id){el.dataset.mid=id;el.dataset.n=cu.n;const dl=el.querySelector(".lkdl");if(dl){dl.dataset.dl=id;dl.dataset.n=cu.n}}
   const D=on&&isFinite(d.duration)&&d.duration>0?d.duration:(MD[id]||0),T=on?d.currentTime:0;
   st(el.querySelector(".mtt"),m.t||muNm(el.dataset.n));st(el.querySelector(".mta"),m.a||"");
   const cv=el.querySelector(".mcv"),u=m.img||"";if(cv.dataset.u!==u){cv.dataset.u=u;cv.style.backgroundImage=u?'url("'+u+'")':"";cv.classList.toggle("nc",!u)}
@@ -5431,16 +5431,16 @@ function muUi(){const d=mu&&mu.a,pl=!!d&&!d.paused,L=muCur(),ci=mu?L.findIndex(x
 /* توقف | Stop Music */
 function muStop(){if(mu){const a=mu.a;mu=null;try{a.pause();URL.revokeObjectURL(a.src)}catch(e){}}muUi()}
 /* پخش | Play Music */
-const MUEL=new Audio();MUEL.preload='auto';function muUnlock(){try{const e=MUEL;if(e._u)return;e._u=1;e.src='data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA=';const p=e.play();if(p&&p.then)p.then(()=>{if(e.src.indexOf('data:')===0)e.pause()}).catch(()=>{e._u=0})}catch(_){}}
-async function muPlay(id,name,f){
+let muHkN=null;const MUEL=new Audio();MUEL.preload='auto';function muUnlock(){try{const e=MUEL;if(e._u)return;e._u=1;e.src='data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA=';const p=e.play();if(p&&p.then)p.then(()=>{if(e.src.indexOf('data:')===0)e.pause()}).catch(()=>{e._u=0})}catch(_){}}
+async function muPlay(id,name,f){const nh=muHkN;muHkN=null;
  if(mu&&mu.id===id){if(mu.a.paused)mu.a.play().catch(()=>{});else mu.a.pause();muUi();return}
- if(muBusy===id)return;muBusy=id;const keepL=mu&&mu.L,keepC=mu&&mu.c;
+ if(muBusy===id)return;muBusy=id;const keepL=mu&&mu.L,keepC=mu&&mu.c,keepH=mu&&mu.hk;
  try{muStop();try{stopCur()}catch(e){}
    let b=LKB[id];if(!b){try{const r=await lkGet(id);b=r&&r.blob}catch(e){}}
    /* آهنگ از سرور | Music From Server: اگر آهنگ روی گوشی نیست، از سرور گرفته می‌شود */if(!b){try{b=await lkFileGet(id,"",null,name)}catch(e){}}
    if(!b){toast("File removed from cache");return}
   if(!b.type)b=new Blob([b],{type:muMime(name||"")});
-  const a=MUEL,ou=a.src;try{a.pause()}catch(e){}a.src=URL.createObjectURL(b);if(ou&&ou.indexOf('blob:')===0){try{URL.revokeObjectURL(ou)}catch(e){}}mu={a,id,name,L:(()=>{const L0=muList();return L0.some(x=>x.id===id)?L0:(keepL||L0)})(),c:(()=>muList().some(x=>x.id===id)?S.openId:(keepC!=null?keepC:S.openId))()};
+  const a=MUEL,ou=a.src;try{a.pause()}catch(e){}a.src=URL.createObjectURL(b);if(ou&&ou.indexOf('blob:')===0){try{URL.revokeObjectURL(ou)}catch(e){}}mu={a,id,name,hk:(nh!=null?nh:keepH),L:(()=>{const L0=muList();return L0.some(x=>x.id===id)?L0:(keepL||L0)})(),c:(()=>muList().some(x=>x.id===id)?S.openId:(keepC!=null?keepC:S.openId))()};
   a.playbackRate=vSpd;a.ontimeupdate=muUi;a.onplay=a.onpause=muUi;a.onended=muEnded;
   a.onloadedmetadata=()=>{if(isFinite(a.duration))MD[id]=a.duration;muUi()};
   muMeta(id,b).then(muUi);
@@ -5465,13 +5465,13 @@ $("#msgs").addEventListener("click",e=>{const el=e.target.closest(".lkmu");if(!e
  const id=el.dataset.mid,r=t.closest(".mr");
  if(t.closest(".mmd"))muMdCycle();
  else if(r)muPlay(r.dataset.mid,r.dataset.n);
- else if(t.closest(".mufv .lkfi")){const q=t.closest(".lkfr");if(q)muPlay(q.dataset.mid,q.dataset.n)}/* پخش فقط با دکمه | Play Button Only */else if(t.closest(".mpp"))muPlay(id,el.dataset.n);
+ else if(t.closest(".mufv .lkfi")){const q=t.closest(".lkfr");if(q)muPlay(q.dataset.mid,q.dataset.n)}/* پخش فقط با دکمه | Play Button Only */else if(t.closest(".mpp")){muHkN=muKey(el);muPlay(id,el.dataset.n)}
  else if(t.closest(".mpv"))muStep(-1);
  else if(t.closest(".mnx"))muStep(1);
  else if(t.closest(".mls")){el.classList.toggle("open");if(el.classList.contains("open"))muFill(el)}},true);
 /* کشیدن نوار زمان | Timeline Drag */
 $("#msgs").addEventListener("input",e=>{const sk=e.target.closest&&e.target.closest(".lkmu .msk");if(!sk)return;const el=sk.closest(".lkmu"),id=el.dataset.mid,f=sk.value/1000;
- if(mu&&mu.id===id){const D=mu.a.duration;if(isFinite(D)&&D>0){mu.a.currentTime=f*D;muUi()}}else muPlay(id,el.dataset.n,f)});
+ if(mu&&mu.id===id){const D=mu.a.duration;if(isFinite(D)&&D>0){mu.a.currentTime=f*D;muUi()}}else{muHkN=muKey(el);muPlay(id,el.dataset.n,f)}});
 ["pointerdown","touchstart","touchmove","mousedown"].forEach(t=>$("#msgs").addEventListener(t,e=>{if(e.target.closest&&e.target.closest(".lkmu .msk")){if(t==="pointerdown")muDrag=1;e.stopPropagation()}},{capture:true,passive:true}));
 ["pointerup","pointercancel"].forEach(t=>document.addEventListener(t,()=>{muDrag=0}));
 /* اطلاعات و مدت آهنگ | Track Info */
@@ -5549,7 +5549,7 @@ const _muGrFv=muGroup;muGroup=function(){_muGrFv.apply(this,arguments);muFvFill(
 let muClT=0;
 /* ابزار حذف آهنگ | Music Delete Bridge */
 window.lkPl={vo:(v,e)=>playVo(v,e),mu:(i,n)=>muPlay(i,n),cur:()=>cur,mc:()=>mu};window.lkMuApi={isAu:muIsAu,sub:muSub,run:muRun,stop:muStop,cur:()=>mu};
-const muClApply=()=>{document.querySelectorAll("#msgs .lkmu").forEach(el=>{const on=!!mu&&mu.id===el.dataset.mid;el.classList.toggle("cl",!on)})};
+/* پلیر ثابت در یک حباب | Sticky Player Bubble: پلیر در همان حباب می‌ماند؛ با اسکرول به حباب خود آهنگ، همان حباب پلیر می‌شود */function muOwn(e){return e.dataset.al?muAlb(e.closest(".b")).map(x=>x.id):[e._own||e.dataset.mid]}function muKey(e){const b=e&&e.closest&&e.closest(".b");if(!b)return null;if(b._mk)return b._mk;const L=muAlb(b);return L.length?(b._mk=L[0].id):null}function muHomeEl(){if(!mu)return null;const els=[...document.querySelectorAll("#msgs .lkmu")].filter(e=>!e.closest(".musub"));let h=null;if(mu.hk)h=els.find(e=>muKey(e)===mu.hk)||null;if(!h){h=els.find(e=>muOwn(e).indexOf(mu.id)>=0)||null;if(h)mu.hk=muKey(h)}return h}function muScrollHome(){if(!mu||!mu.hk)return;const M=document.getElementById("msgs");if(!M)return;const mr=M.getBoundingClientRect(),own=[...M.querySelectorAll(".lkmu")].filter(e=>!e.closest(".musub")).find(e=>muOwn(e).indexOf(mu.id)>=0);if(!own)return;const k=muKey(own);if(!k||k===mu.hk)return;const r=own.getBoundingClientRect(),c=(r.top+r.bottom)/2;if(c>mr.top&&c<mr.bottom){mu.hk=k;muUi()}}(function(){const M=document.getElementById("msgs");if(!M)return;let r=0;M.addEventListener("scroll",()=>{if(r)return;r=requestAnimationFrame(()=>{r=0;try{muScrollHome()}catch(e){}})},{passive:true})})();const muClApply=()=>{const HM=muHomeEl();document.querySelectorAll("#msgs .lkmu").forEach(el=>{const on=!!mu&&el===HM;el.classList.toggle("cl",!on)})};
 const _muUiCl=muUi;muUi=function(){_muUiCl.apply(this,arguments);muFvFill();if(mu){clearTimeout(muClT);muClT=0;muClApply()}else if(!muClT)muClT=setTimeout(()=>{muClT=0;muClApply()},250)};
 function muGo(){if(!mu)return;const cid=mu.c,id=mu.id;if(cid!=null){const on=$("#chat").classList.contains("on"),prev=S.openId;if(!(prev===cid&&on)){openChat(cid);if(on&&prev!==cid)(S.backStack=S.backStack||[]).push(prev)}}
  let n=0;const t=setInterval(()=>{const el=muFind(id);if(el||++n>20){clearInterval(t);if(!el)return;const b=el.closest(".b")||el;b.scrollIntoView({block:"center",behavior:"smooth"});b.style.transition="filter .3s";b.style.filter="brightness(1.6)";setTimeout(()=>{b.style.filter=""},900)}},50)}
